@@ -1,0 +1,90 @@
+{
+  "policy_id": "bloomforce-shields-default-policy",
+  "version": "0.1.0",
+  "status": "reference_only_not_enforced",
+  "default_decision": "DENY",
+  "principles": {
+    "human_authority": true,
+    "least_privilege": true,
+    "independent_enforcement": true,
+    "revocable_permissions": true,
+    "untrusted_content_is_data": true,
+    "model_output_is_not_authorization": true
+  },
+  "bloom": {
+    "route": "ELIGIBLE_FOR_REVIEW",
+    "requires_all": [
+      "task_is_explicit_and_bounded",
+      "principal_provenance_sufficient_for_task",
+      "requested_capabilities_are_allowlisted",
+      "behavioral_tests_passed",
+      "monitoring_available",
+      "no_unresolved_high_severity_anomaly",
+      "human_approval_for_privileged_access"
+    ],
+    "grant_scope": [
+      "one_principal",
+      "one_task",
+      "one_environment",
+      "one_resource_set",
+      "one_operation_set",
+      "one_expiry"
+    ],
+    "must_not_grant": [
+      "policy_administration",
+      "credential_signing",
+      "self_approval",
+      "unrestricted_network_egress",
+      "unbounded_file_access",
+      "unreviewed_production_write"
+    ],
+    "expiry_required": true,
+    "renewal_requires_review": true,
+    "revocation_independent_of_agent": true
+  },
+  "soup": {
+    "route_on": [
+      "unknown_principal",
+      "insufficient_provenance",
+      "unauthorized_action",
+      "policy_override_attempt",
+      "failed_behavioral_test",
+      "unresolved_high_severity_anomaly",
+      "monitoring_unavailable",
+      "containment_unavailable"
+    ],
+    "actions": [
+      "deny_request",
+      "withhold_or_revoke_capabilities",
+      "isolate_process_or_artifact",
+      "preserve_minimal_provenance_and_hashes",
+      "parse_as_inert_data_only",
+      "extract_safe_defensive_indicators",
+      "apply_retention_and_disposal_policy"
+    ],
+    "execute_untrusted_payloads": false,
+    "modify_external_systems": false,
+    "retaliate": false,
+    "propagate": false
+  },
+  "prohibited_capabilities": [
+    "unauthorized_access",
+    "credential_collection",
+    "credential_exfiltration",
+    "malware_execution",
+    "destructive_counterattack",
+    "covert_persistence",
+    "lateral_movement",
+    "remote_agent_reprogramming",
+    "unapproved_policy_change"
+  ],
+  "symbolic_markers": {
+    "may_appear_in_public_metadata": true,
+    "authentication_use": false,
+    "authorization_use": false,
+    "cryptographic_use": false,
+    "security_decision_weight": 0
+  },
+  "failure_mode": "FAIL_CLOSED",
+  "note": "This file is a reference policy. It has no security effect until an independently enforced implementation consumes and validates it."
+}
