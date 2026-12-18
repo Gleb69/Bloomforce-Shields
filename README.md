@@ -1,6 +1,6 @@
 # Bloomforce Shields
 
-**A defensive, non-destructive framework for encountering untrusted autonomous agents.**
+**A defensive, non-destructive framework for encountering untrusted autonomous agents and strengthening everyday digital sovereignty.**
 
 > Corruption rebuked, love restored.
 
@@ -13,7 +13,7 @@ These are defensive states, not threats against an external model. Bloomforce Sh
 
 ## What this project is
 
-Bloomforce Shields is a public research and implementation project for safe AI-agent encounters. It combines restorative design principles with ordinary security engineering:
+Bloomforce Shields is a public research and education project for safe AI-agent encounters and practical personal digital sovereignty. It combines restorative design principles with ordinary security engineering:
 
 1. Preserve human authority and legitimate agency.
 2. Treat all incoming content as untrusted data until verified.
@@ -23,6 +23,17 @@ Bloomforce Shields is a public research and implementation project for safe AI-a
 6. Make every consequential action attributable, reviewable, and reversible where possible.
 7. Convert hostile or malformed material into inert evidence, never executable fuel.
 8. Provide a safe path to cooperation without requiring trust in self-description.
+
+## Start here: everyday digital safety
+
+The project now includes beginner-friendly resources for individuals, households, and community educators:
+
+- [One-page community handout](docs/ONE_PAGE_HANDOUT.md)
+- [Beginner community workshop facilitator guide](docs/COMMUNITY_WORKSHOP.md)
+- [Personal cybersecurity foundations](docs/PERSONAL_CYBERSECURITY_FOUNDATIONS.md)
+- [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md)
+
+These materials are educational, not individualized security assessments or professional incident-response services. Product features and security guidance must be reviewed as they change.
 
 ## The two paths
 
@@ -80,7 +91,7 @@ These systems may inform one another, but they remain separate authorities. Inte
 6. **Review:** require independent checks and human approval for elevated permissions.
 7. **Revoke or restore:** expire access, terminate the sandbox, and preserve an audit record.
 
-A diagram and implementation contracts will be maintained under `docs/`.
+Further architecture, threat-model, encounter-protocol, and validation documents remain planned. Documents are proposals until implemented and tested.
 
 ## Symbolic language and integrity markers
 
@@ -103,17 +114,12 @@ The project does not assume that every AI is hostile, that a global AI outbreak 
 
 ## Current status
 
-This repository begins as a **public defensive research and design project**. Documents are proposals until implemented and tested. A written policy is not an operational security boundary. Enforcement requires actual sandboxing, operating-system controls, network policy, identity management, independent logging, and tested authorization gates.
-
-See:
-- [Architecture](docs/ARCHITECTURE.md)
-- [Security policy](SECURITY.md)
-- [Threat model](docs/THREAT_MODEL.md)
-- [Agent encounter protocol](docs/AGENT_ENCOUNTER_PROTOCOL.md)
-- [Validation plan](docs/VALIDATION.md)
+This repository is a **public defensive research, education, and design project**. A written policy is not an operational security boundary. Enforcement requires actual sandboxing, operating-system controls, network policy, identity management, independent logging, and tested authorization gates.
 
 ## License and contributions
 
-Contributions should improve defensive containment, safe analysis, transparency, provenance, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
+No license has yet been selected for this repository. Until the owner selects and publishes one, do not assume that the public may reuse, modify, redistribute, or sell repository contents under a particular open-source or Creative Commons license. See [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md).
+
+Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
 
 No contributor or agent may claim authority over another project by contributing here.
