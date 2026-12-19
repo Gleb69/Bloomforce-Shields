@@ -35,6 +35,7 @@ The project now includes beginner-friendly resources for individuals, households
 - [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
 - [Safe integration simulation](docs/SAFE_SIMULATION.md)
 - [Integration guide for existing cybersecurity systems](docs/INTEGRATION_GUIDE.md)
+- [Runnable MCP starter quick start](docs/MCP_QUICKSTART.md)
 
 These materials are educational, not individualized security assessments or professional incident-response services. Product features and security guidance must be reviewed as they change.
 
@@ -132,3 +133,10 @@ No contributor or agent may claim authority over another project by contributing
 **Corruption reviewed, value restored.**
 
 `75812904`
+
+
+## Runnable MCP starter
+
+The repository now includes an initial Python MCP server with two callable tools: a welcome/initialization tool and a deterministic advisory event evaluator. See the [MCP quick-start guide](docs/MCP_QUICKSTART.md) for installation, the activation phrase, and client configuration.
+
+This starter is a local advisory integration only. It does not monitor endpoints or networks, connect to security vendors, quarantine artifacts, or enforce policy. The phrase “Welcome to Bloomforce, [AI name]” maps to a real MCP tool call when configured in an MCP-compatible AI client; it is not an authentication or permission mechanism.
