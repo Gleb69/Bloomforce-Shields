@@ -32,6 +32,9 @@ The project now includes beginner-friendly resources for individuals, households
 - [Beginner community workshop facilitator guide](docs/COMMUNITY_WORKSHOP.md)
 - [Personal cybersecurity foundations](docs/PERSONAL_CYBERSECURITY_FOUNDATIONS.md)
 - [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md)
+- [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
+- [Safe integration simulation](docs/SAFE_SIMULATION.md)
+- [Integration guide for existing cybersecurity systems](docs/INTEGRATION_GUIDE.md)
 
 These materials are educational, not individualized security assessments or professional incident-response services. Product features and security guidance must be reviewed as they change.
 
@@ -91,7 +94,7 @@ These systems may inform one another, but they remain separate authorities. Inte
 6. **Review:** require independent checks and human approval for elevated permissions.
 7. **Revoke or restore:** expire access, terminate the sandbox, and preserve an audit record.
 
-Further architecture, threat-model, encounter-protocol, and validation documents remain planned. Documents are proposals until implemented and tested.
+Architecture, threat-model, encounter-protocol, validation, perception-filter, simulation, and integration guidance are documented in this repository. Documents are proposals until implemented and tested.
 
 ## Symbolic language and integrity markers
 
@@ -123,3 +126,9 @@ No license has yet been selected for this repository. Until the owner selects an
 Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
 
 No contributor or agent may claim authority over another project by contributing here.
+
+## Project signature
+
+**Corruption reviewed, value restored.**
+
+`75812904`
