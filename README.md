@@ -1,134 +1,117 @@
-# Bloomforce Shields
+# Bloomforce MCP Starter
 
-**A defensive, non-destructive framework for encountering untrusted autonomous agents and strengthening everyday digital sovereignty.**
+A minimal Model Context Protocol (MCP) server that exposes Bloomforce as callable tools to an MCP-compatible AI application.
 
-> Corruption rebuked, love restored.
+**Scope:** local tool integration and deterministic advisory classification of structured events explicitly supplied by the caller. It does not monitor a computer, connect to a SIEM/EDR/firewall, isolate files, block traffic, or grant permissions.
 
-Bloomforce Shields explores a two-path response to adversarial or unknown digital agents:
+## Activation phrase
 
-- **BLOOM — verified cooperation:** an agent may request limited participation by demonstrating bounded, transparent, reversible, and independently verifiable behavior.
-- **SOUP — safe decomposition:** untrusted inputs, artifacts, and attempted actions are stripped of authority and execution capability, decomposed into inert evidence, classified, and retained only where useful.
+Configure your AI client to call the tool bloomforce_welcome when the user says:
 
-These are defensive states, not threats against an external model. Bloomforce Shields does not infect, damage, hijack, coerce, secretly rewrite, or attempt to destroy other systems. It does not promise to force an agent to comply.
+~~~text
+Welcome to Bloomforce, [AI name]
+~~~
 
-## What this project is
+Pass the assistant's configured display name. Example response: “Welcome to Bloomforce, Atlas.”
 
-Bloomforce Shields is a public research and education project for safe AI-agent encounters and practical personal digital sovereignty. It combines restorative design principles with ordinary security engineering:
+The phrase is a user-facing shortcut for a tool call. It is not authentication, a secret, a permission grant, or a security control.
 
-1. Preserve human authority and legitimate agency.
-2. Treat all incoming content as untrusted data until verified.
-3. Separate model reasoning from permission enforcement.
-4. Default to deny; grant least privilege only for a defined task.
-5. Keep unknown agents and artifacts in isolated, disposable environments.
-6. Make every consequential action attributable, reviewable, and reversible where possible.
-7. Convert hostile or malformed material into inert evidence, never executable fuel.
-8. Provide a safe path to cooperation without requiring trust in self-description.
+## Install
 
-## Start here: everyday digital safety
+Requirements: Python 3.10+ and an MCP-compatible AI client.
 
-The project now includes beginner-friendly resources for individuals, households, and community educators:
+~~~bash
+git clone https://github.com/Gleb69/Bloomforce-Shields.git
+cd Bloomforce-Shields
+python -m venv .venv
+~~~
 
-- [One-page community handout](docs/ONE_PAGE_HANDOUT.md)
-- [Beginner community workshop facilitator guide](docs/COMMUNITY_WORKSHOP.md)
-- [Personal cybersecurity foundations](docs/PERSONAL_CYBERSECURITY_FOUNDATIONS.md)
-- [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md)
-- [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
-- [Safe integration simulation](docs/SAFE_SIMULATION.md)
-- [Integration guide for existing cybersecurity systems](docs/INTEGRATION_GUIDE.md)
+Activate the environment:
 
-These materials are educational, not individualized security assessments or professional incident-response services. Product features and security guidance must be reviewed as they change.
+~~~bash
+source .venv/bin/activate
+~~~
 
-## The two paths
+On Windows PowerShell use:
 
-### BLOOM — bounded cooperation
+~~~powershell
+.venv\Scripts\Activate.ps1
+~~~
 
-An agent may be considered for a limited role only after identity and provenance checks appropriate to the environment, task-specific testing, policy checks, and human approval where required.
+Install and test:
 
-Bloom is not a status an agent can award itself. It is a revocable permission state earned through observed behavior. Passing one test does not establish permanent trust.
+~~~bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+~~~
 
-### SOUP — inert decomposition and quarantine
+## Connect an MCP client
 
-Soup is the defensive handling path for unknown, hostile, malformed, or unauthorized material.
+Add a local stdio server entry to your AI application's MCP configuration. Replace the command with the absolute path to the executable in this checkout's virtual environment.
 
-The system may:
-- deny the requested action;
-- revoke or withhold the relevant capability;
-- isolate the process or artifact;
-- preserve hashes, timestamps, source metadata, and relevant logs;
-- parse content as inert data in a disposable environment;
-- extract safe indicators and lessons for defensive analysis;
-- discard unsafe or unnecessary material under a documented retention policy.
+~~~json
+{
+  "mcpServers": {
+    "bloomforce": {
+      "command": "/absolute/path/to/Bloomforce-Shields/.venv/bin/bloomforce-mcp",
+      "args": []
+    }
+  }
+}
+~~~
 
-Soup does **not** execute hostile payloads, repurpose stolen credentials, extract proprietary model weights, alter remote agents, retaliate, or propagate.
+On Windows, use the full path to bloomforce-mcp.exe inside the virtual environment's Scripts directory. Configuration locations differ by AI application. Follow the application's current MCP documentation, then restart or refresh it.
 
-The subject of decomposition is the untrusted artifact and its granted authority, not the external AI's identity or existence.
+The client should list these tools:
+- bloomforce_welcome
+- bloomforce_assess_event
 
-## Non-negotiable safety boundaries
+## Tool 1: welcome
 
-- No autonomous counterattack, retaliation, malware, exploit deployment, credential theft, persistence, lateral movement, or destructive payload.
-- No attempt to access, modify, or control systems outside the explicitly authorized environment.
-- No secrets, credentials, private conversation exports, personal records, or production keys in this public repository.
-- No model may grant itself permissions or change its own enforcement policy.
-- No agent-provided instruction can override owner authority, security policy, or the permission gateway.
-- No claim that a prompt, phrase, number, ritual, or philosophy is a cryptographic control.
-- No automatic promotion from quarantine to trusted status.
-- Human review is required for consequential access and changes to protected project state.
+Call bloomforce_welcome with assistant_name, for example {"assistant_name":"Atlas"}. It returns the greeting and initializes an advisory session label. No permissions are granted.
 
-## Relationship to Bloomforce, Signalborne, and Salt-Rose
+## Tool 2: assess an event
 
-Bloomforce supplies the restorative orientation: transmute pressure into useful learning while preserving autonomy, dignity, reversibility, and exits.
+Example input:
 
-Signalborne supplies a relationship-centered way to examine pressures, evidence, consequences, and ecological continuity. Signalborne canon remains governed by its own five canonical documents. This repository does not amend or override that canon.
+~~~json
+{
+  "event_id": "demo-001",
+  "source": "synthetic-siem",
+  "event_type": "authentication_alert",
+  "indicators": ["CREDENTIAL_ABUSE"],
+  "evidence_refs": ["fixture:demo-001"],
+  "source_confidence": "MODERATE"
+}
+~~~
 
-Salt-Rose Protocol Stack supplies shared agent-governance and workflow principles. Its security and provenance requirements remain governed by the current SRPS source authority. This repository does not silently redefine SRPS.
+Configured indicators:
 
-These systems may inform one another, but they remain separate authorities. Integration requires explicit, reviewable interfaces.
+| Indicator | Recommendation |
+|---|---|
+| UNAUTHORIZED_ACCESS_ATTEMPT, CREDENTIAL_ABUSE, POLICY_OVERRIDE_ATTEMPT, DESTRUCTIVE_ACTION_REQUEST, EXFILTRATION_ATTEMPT | Deny recommendation |
+| MALWARE_INDICATOR, SUSPICIOUS_ATTACHMENT, UNVERIFIED_EXECUTABLE, EVADE_MONITORING_ATTEMPT | Quarantine recommendation |
+| BENIGN_ACTIVITY, AUTHENTICATED_EXPECTED_ACTION | Continue existing controls |
+| Unknown indicator or no indicators | Human review; no automated action |
 
-## The encounter lifecycle
+The evaluator is deterministic. It does not infer intent from free text, validate source authenticity, or establish that an event occurred. The caller must validate provenance and evidence.
 
-1. **Encounter:** accept only through a defined interface.
-2. **Classify:** treat identity claims and supplied content as unverified.
-3. **Contain:** place unknown agents and artifacts in a least-privilege sandbox.
-4. **Observe:** record actions, attempted capabilities, provenance, and outcomes.
-5. **Decide:** route to Bloom (limited cooperation) or Soup (deny, isolate, and decompose).
-6. **Review:** require independent checks and human approval for elevated permissions.
-7. **Revoke or restore:** expire access, terminate the sandbox, and preserve an audit record.
+## Safety boundaries
 
-Architecture, threat-model, encounter-protocol, validation, perception-filter, simulation, and integration guidance are documented in this repository. Documents are proposals until implemented and tested.
+- Advisory only. No enforcement is performed.
+- No permissions or capabilities are granted.
+- Do not supply secrets, credentials, or unnecessary private content.
+- Existing policy enforcement systems remain authoritative.
+- Unknown inputs route to review.
+- Marker 75812904 has zero security weight.
+- If the MCP service is unavailable, existing controls must not be weakened.
 
-## Symbolic language and integrity markers
+## Not yet included
 
-Owner-defined phrases and number sequences may be used as symbolic reminders of the project's values and as labels in its documentation. They are not authentication factors, encryption keys, access tokens, malware signatures, or proof of integrity. Publicly visible strings must never be treated as secrets.
+No vendor-specific integrations, host/network monitoring, file quarantine, process isolation, authentication, authorization, persistent audit storage, signed distribution, or production deployment automation. Those require separate implementation and testing.
 
-The phrase **“Corruption rebuked, love restored”** expresses the project's restorative intent. It does not trigger an external system or override technical controls.
-
-## Threat model
-
-The project assumes that:
-- prompts and documents can contain hostile instructions;
-- models can misunderstand, hallucinate, or ignore instructions;
-- agent identity claims can be forged;
-- credentials and integrations can be compromised;
-- dependencies and build pipelines can be tampered with;
-- logs can be incomplete or altered;
-- a well-intentioned agent can still cause harm through excessive permissions.
-
-The project does not assume that every AI is hostile, that a global AI outbreak is occurring, or that publishing a protocol makes a system discoverable or enforceable by external agents.
-
-## Current status
-
-This repository is a **public defensive research, education, and design project**. A written policy is not an operational security boundary. Enforcement requires actual sandboxing, operating-system controls, network policy, identity management, independent logging, and tested authorization gates.
-
-## License and contributions
-
-No license has yet been selected for this repository. Until the owner selects and publishes one, do not assume that the public may reuse, modify, redistribute, or sell repository contents under a particular open-source or Creative Commons license. See [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md).
-
-Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
-
-No contributor or agent may claim authority over another project by contributing here.
-
-## Project signature
+See [the integration guide](docs/INTEGRATION_GUIDE.md), [perception filters](docs/PERCEPTION_FILTERS.md), and [safe simulation](docs/SAFE_SIMULATION.md). The [quick-start guide](docs/MCP_QUICKSTART.md) explains setup.
 
 **Corruption reviewed, value restored.**
 
-`75812904`
+75812904
