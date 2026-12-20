@@ -82,7 +82,7 @@ jobs:
         run: |
           git archive --format=tar.gz --prefix=Bloomforce-Shields/ "$GITHUB_SHA" > dist/Bloomforce-Shields-source.tar.gz
           cd dist
-          sha256sum *.whl Bloomforce-Shields-source.tar.gz > SHA256SUMS
+          sha256sum *.whl *.tar.gz > SHA256SUMS
           cat SHA256SUMS
       - name: Upload verified build artifacts
         uses: actions/upload-artifact@v4
