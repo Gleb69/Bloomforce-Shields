@@ -52,7 +52,9 @@ jobs:
           python -m pip install -e .
           python -m pip install pip-audit
       - name: Audit installed third-party Python dependencies
-        run: pip-audit --strict --skip-editable
+        run: |
+          python -m pip freeze | grep -viE 'bloomforce[-_]mcp' > /tmp/audit-requirements.txt
+          pip-audit --strict --requirement /tmp/audit-requirements.txt
 
   build-and-checksum:
     name: Build and checksum release artifacts
