@@ -1,0 +1,91 @@
+name: Bloomforce verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install package and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Run unit and MCP protocol tests
+        run: python -m unittest discover -s tests -v
+
+  dependency-audit:
+    name: Dependency vulnerability audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install package and audit tool
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+          python -m pip install pip-audit
+      - name: Audit installed Python dependencies
+        run: pip-audit --strict
+
+  build-and-checksum:
+    name: Build and checksum release artifacts
+    needs: [test, dependency-audit]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+      - name: Verify wheel installation
+        run: |
+          python -m pip install --force-reinstall dist/*.whl
+          python -m pip check
+          python -c "import bloomforce_mcp; print('Bloomforce package import OK:', bloomforce_mcp.__version__)"
+      - name: Create source archive and SHA-256 manifest
+        run: |
+          git archive --format=tar.gz --prefix=Bloomforce-Shields/ "$GITHUB_SHA" > dist/Bloomforce-Shields-source.tar.gz
+          cd dist
+          sha256sum *.whl Bloomforce-Shields-source.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+      - name: Upload verified build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloomforce-prototype-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
