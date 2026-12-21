@@ -33,6 +33,8 @@ The project now includes beginner-friendly resources for individuals, households
 - [Personal cybersecurity foundations](docs/PERSONAL_CYBERSECURITY_FOUNDATIONS.md)
 - [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md)
 - [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
+- [Evidence and accountability](docs/EVIDENCE_ACCOUNTABILITY.md)
+- [Resilience lessons from AI media and architecture requirements](docs/RESILIENCE_LESSONS_FROM_MEDIA.md)
 - [Safe integration simulation](docs/SAFE_SIMULATION.md)
 - [Integration guide for existing cybersecurity systems](docs/INTEGRATION_GUIDE.md)
 - [Runnable MCP starter quick start](docs/MCP_QUICKSTART.md)
