@@ -1,0 +1,13 @@
+flowchart TD
+    A["Encounter through defined interface"] --> B["Classify input as untrusted"]
+    B --> C["Validate schema and provenance"]
+    C --> D{"Sufficient evidence and allowed scope?"}
+    D -->|"No / uncertain"| E["SOUP: deny, isolate, or request review"]
+    D -->|"Potentially safe"| F["BLOOM: propose bounded cooperation"]
+    E --> G["Human review and correction path"]
+    F --> H["Task-specific tests and human approval"]
+    H --> I["Least-privilege, time-bounded access"]
+    G --> J["Record decision and rationale"]
+    I --> J
+    J --> K["Expire, revoke, or restore"]
+    K --> L["Review evidence and update controls"]

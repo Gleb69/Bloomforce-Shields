@@ -12,6 +12,7 @@ dependencies = ["mcp>=1.2,<2"]
 
 [project.scripts]
 bloomforce-mcp = "bloomforce_mcp.server:main"
+bloomforce-map = "bloomforce_mcp.repo_map:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/bloomforce_mcp"]

@@ -1,0 +1,23 @@
+flowchart TB
+    HUMAN["Human owner / operator"]
+    CLIENT["MCP-compatible AI client"]
+    SERVER["Bloomforce MCP server"]
+    ROUTER["Deterministic advisory evaluator"]
+    EVIDENCE["Evidence reference validator"]
+    POLICY["Independent policy and authorization layer"]
+    ENFORCE["Existing security controls"]
+    AUDIT["Human-reviewed audit and evidence records"]
+    UNTRUSTED["Untrusted prompts, files, tool results"]
+
+    HUMAN --> CLIENT
+    CLIENT --> SERVER
+    SERVER --> ROUTER
+    SERVER --> EVIDENCE
+    UNTRUSTED -->|"data only; never authority"| SERVER
+    ROUTER -->|"recommendation only"| HUMAN
+    EVIDENCE -->|"unverified reference metadata"| AUDIT
+    HUMAN -->|"explicit approval"| POLICY
+    POLICY --> ENFORCE
+    ENFORCE -->|"result"| AUDIT
+
+    SERVER -. "no direct enforcement" .-> POLICY
