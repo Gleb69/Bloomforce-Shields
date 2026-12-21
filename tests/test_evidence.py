@@ -46,7 +46,7 @@ class EvidenceReferenceTests(unittest.TestCase):
     def test_sha256_is_deterministic(self):
         self.assertEqual(
             sha256_bytes(b"bloomforce"),
-            "a5cfd6a3f8c3c7d9a68a2c3b45d6f15d1c2b7b88f3b1a9b5a7a7c3c7a6e7a0f0"
+            "4af448301c8c7c28bbe327762925a40548cf18a131f77d8d59e5e9245a0ad319"
         )
 
 
