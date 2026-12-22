@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Gleb69/Bloomforce-Shields/blob/main/schemas/encounter-event.schema.json",
+  "title": "Bloomforce Shields Encounter Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "timestamp",
+    "session_id",
+    "event_type",
+    "source_class",
+    "decision",
+    "policy_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principal_id": {
+      "type": ["string", "null"]
+    },
+    "task_id": {
+      "type": ["string", "null"]
+    },
+    "event_type": {
+      "enum": [
+        "intake",
+        "identity_check",
+        "provenance_check",
+        "policy_evaluation",
+        "capability_request",
+        "capability_grant",
+        "capability_denial",
+        "quarantine",
+        "artifact_analysis",
+        "revocation",
+        "human_approval",
+        "session_close"
+      ]
+    },
+    "source_class": {
+      "enum": [
+        "public_input",
+        "unknown_agent",
+        "verified_principal",
+        "operator",
+        "system"
+      ]
+    },
+    "artifact": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "media_type": {"type": "string"},
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "storage_class": {
+          "enum": ["inert_quarantine", "approved_evidence", "disposed"]
+        }
+      }
+    },
+    "requested_capability": {
+      "type": ["string", "null"]
+    },
+    "decision": {
+      "enum": [
+        "DENY",
+        "SOUP_QUARANTINE",
+        "ELIGIBLE_FOR_BLOOM_REVIEW",
+        "BLOOM_LIMITED",
+        "REVOKED",
+        "CLOSED"
+      ]
+    },
+    "reason_code": {
+      "type": ["string", "null"]
+    },
+    "approval_reference": {
+      "type": ["string", "null"]
+    },
+    "policy_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integrity_hash": {
+      "type": ["string", "null"],
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "retention_class": {
+      "enum": ["transient", "security_evidence", "approved_record", "delete_after_review"]
+    }
+  }
+}
