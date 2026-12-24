@@ -151,6 +151,8 @@ No license has yet been selected for this repository. Until the owner selects an
 
 Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
 
+No contributor or agent may claim authority over another project by contributing here.
+
 ## Project signature
 
 **Corruption reviewed, value restored.**
