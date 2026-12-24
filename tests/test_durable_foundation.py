@@ -13,6 +13,7 @@ from bloomforce_mcp.policy.enforcement import (EnforcementRequest, PersistentEnf
     sign_capability_grant, grant_signature_verifier)
 from bloomforce_mcp.encounter.persistent import PersistentEncounterRegistry
 from bloomforce_mcp.encounter.lifecycle import EncounterState
+from bloomforce_mcp.messaging.schemas import validate_message
 
 class DurableFoundationTests(unittest.TestCase):
     def setUp(self):
@@ -109,6 +110,14 @@ class DurableFoundationTests(unittest.TestCase):
         vector = json.loads(vector_path.read_text())
         key = Ed25519PublicKey.from_public_bytes(base64.b64decode(vector["public_key_b64"]))
         key.verify(base64.b64decode(vector["signature_b64"]),vector["signed_payload_utf8"].encode())
+
+    def test_published_message_envelope_vector_matches_python_validator(self):
+        vector_path = Path(__file__).parent / "interop_vectors" / "message_envelope_v1.json"
+        envelope = json.loads(vector_path.read_text())
+        self.assertTrue(validate_message(envelope)["valid"])
+        forged = json.loads(vector_path.read_text())
+        forged["permissions"]["granted"] = ["ADMIN"]
+        self.assertFalse(validate_message(forged)["valid"])
 
     def test_invalid_enrollment_signature_fails(self):
         registry = IdentityRegistry(self.store,self.authority_b64)

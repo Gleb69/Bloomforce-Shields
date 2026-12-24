@@ -110,7 +110,8 @@ The repository includes a vendor-neutral protocol and implementation foundation 
 - [Durable foundation services and deployment boundaries](docs/FOUNDATION_SERVICES.md)
 - [Version 1.0 message policy](policies/agent_protocol_v1.json)
 - [Versioned threat-indicator rules](policies/threat_rules_v1.json)
-- [Language-neutral interoperability vectors](tests/interop_vectors/ed25519_identity_v1.json)
+- [Ed25519 interoperability vector](tests/interop_vectors/ed25519_identity_v1.json)
+- [Version 1.0 message-envelope vector](tests/interop_vectors/message_envelope_v1.json)
 
 The Python reference package includes strict message validation, Ed25519 identity proofs, evidence checks, encounter lifecycle, policy evaluation, and capability primitives. The foundation services add SQLite persistence, signed out-of-band key enrollment, persistent revocation, a host-injected permission enforcement adapter, mutual-TLS HTTP transport with signed requests and durable replay protection, and independent Node.js and Go conformance clients.
 

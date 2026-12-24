@@ -28,7 +28,7 @@ Terminate TLS only at a trusted boundary that preserves verified client-certific
 
 ## 5. Independent interoperability testing
 
-The protocol publishes language-neutral conformance vectors. Independently implemented Node.js and Go clients verify the same Ed25519 vector using their native cryptography libraries rather than Bloomforce Python code. Python also verifies the vector. Extend this suite with additional independent implementations, malformed-message corpora, property-based tests, fuzzing, version-negotiation tests, and negative authorization cases before declaring broad interoperability.
+The protocol publishes language-neutral Ed25519 and message-envelope conformance vectors. Independently implemented Node.js and Go clients verify the signature and independently validate the version 1.0 envelope, including rejection of unsupported versions, unknown fields, and sender-asserted grants. Python also verifies both vectors. This is an initial cross-language conformance baseline, not yet a full end-to-end network interoperability certification. Extend it with additional implementations, malformed-message corpora, property-based tests, fuzzing, version-negotiation tests, and negative authorization cases before declaring broad interoperability.
 
 ## Local development sketch
 
