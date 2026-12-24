@@ -35,7 +35,7 @@ Bloomforce Shields is a public research and education project for safe AI-agent 
 
 ## Agent interoperability foundation
 
-The repository now includes a versioned, vendor-neutral reference foundation for independent agent communication:
+The repository includes a versioned, vendor-neutral reference foundation for independent agent communication:
 
 - [Agent interoperability standard](docs/AGENT_INTEROPERABILITY.md)
 - [Identity and provenance](docs/IDENTITY_AND_PROVENANCE.md)
@@ -43,9 +43,10 @@ The repository now includes a versioned, vendor-neutral reference foundation for
 - [Capability authorization](docs/CAPABILITY_AUTHORIZATION.md)
 - [Integration contract](docs/EINTEGRATION_SPEC.md)
 - [Threat rules](docs/THREAT_RULES.md)
-- [Version 1.0 protocol policy](policies/agent_protocol_v1.json)
+- [Protocol envelope policy](policies/agent_protocol_v1.json)
+- [Configurable threat-indicator rules](policies/threat_rules_v1.json)
 
-The Python package includes Ed25519 identity-proof verification, evidence freshness and integrity checks, a revision-checked encounter lifecycle, scoped and expiring capability grants, strict message-envelope validation, deterministic policy evaluation, and a hash-chained audit ledger. MCP tools expose message validation, identity verification, and policy assessment.
+The Python package includes Ed25519 identity-proof verification, evidence freshness and integrity checks, a revision-checked encounter lifecycle, scoped and expiring capability grants, strict message-envelope validation, configurable deterministic policy evaluation, and a hash-chained audit ledger. MCP tools expose message validation, identity verification, and policy assessment.
 
 **Important:** these are reference primitives, not a production identity provider, distributed trust network, durable session store, SIEM connector, sandbox, or enforcement gateway. The encounter and audit stores are process-local. The identity verifier proves control of a key, not the real-world identity or trustworthiness of its operator. A deployment must add authenticated key enrollment, protected persistence, secure transport, replay protection, independent authorization enforcement, and human governance.
 
