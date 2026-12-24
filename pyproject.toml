@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A minimal, advisory-only Bloomforce MCP server."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["mcp>=1.2,<2", "cryptography>=42,<47"]
+dependencies = ["mcp>=1.2,<2", "cryptography>=50,<51"]
 
 [project.scripts]
 bloomforce-mcp = "bloomforce_mcp.server:main"
