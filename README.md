@@ -99,7 +99,7 @@ Architecture, threat-model, encounter-protocol, validation, perception-filter, s
 
 ## Agent interoperability and reference implementation
 
-The repository now includes a vendor-neutral protocol and implementation foundation for independent agent communication:
+The repository includes a vendor-neutral protocol and implementation foundation for independent agent communication:
 
 - [Agent interoperability standard](docs/AGENT_INTEROPERABILITY.md)
 - [Identity and provenance](docs/IDENTITY_AND_PROVENANCE.md)
@@ -107,12 +107,14 @@ The repository now includes a vendor-neutral protocol and implementation foundat
 - [Capability authorization](docs/CAPABILITY_AUTHORIZATION.md)
 - [Integration contract](docs/EINTEGRATION_SPEC.md)
 - [Threat rules](docs/THREAT_RULES.md)
+- [Durable foundation services and deployment boundaries](docs/FOUNDATION_SERVICES.md)
 - [Version 1.0 message policy](policies/agent_protocol_v1.json)
 - [Versioned threat-indicator rules](policies/threat_rules_v1.json)
+- [Language-neutral interoperability vectors](tests/interop_vectors/ed25519_identity_v1.json)
 
-The Python reference package includes Ed25519 identity-proof verification, evidence freshness and integrity checks, a revision-checked encounter lifecycle, scoped and expiring capability grants, strict message-envelope validation, configurable deterministic policy evaluation, and a hash-chained audit ledger. MCP tools expose message validation, identity verification, and policy assessment.
+The Python reference package includes strict message validation, Ed25519 identity proofs, evidence checks, encounter lifecycle, policy evaluation, and capability primitives. The foundation services add SQLite persistence, signed out-of-band key enrollment, persistent revocation, a host-injected permission enforcement adapter, mutual-TLS HTTP transport with signed requests and durable replay protection, and independent Node.js and Go conformance clients.
 
-Identity verification establishes control of a cryptographic key, not the real-world identity, trustworthiness, or permissions of its operator. The encounter and audit stores are process-local reference implementations, not durable production services. Production deployment still requires authenticated key enrollment, protected persistence, secure transport, replay protection, and an independently enforced authorization gateway. Advisory decisions never enforce actions.
+Identity proof establishes control of a cryptographic key, not real-world identity, trustworthiness, or authorization. SQLite audit chains are tamper-evident, not immutable; file permissions are not encryption. The network adapter requires correctly configured mutual TLS and deployment-level controls. The enforcement adapter is effective only when the host places it in the execution path and supplies a real grant-signature verifier. These are tested reference components, not a claim of production certification.
 
 ## Symbolic language and integrity markers
 
@@ -122,14 +124,7 @@ The phrase **“Corruption rebuked, love restored”** expresses the project's r
 
 ## Threat model
 
-The project assumes that:
-- prompts and documents can contain hostile instructions;
-- models can misunderstand, hallucinate, or ignore instructions;
-- agent identity claims can be forged;
-- credentials and integrations can be compromised;
-- dependencies and build pipelines can be tampered with;
-- logs can be incomplete or altered;
-- a well-intentioned agent can still cause harm through excessive permissions.
+The project assumes that prompts and documents can contain hostile instructions; models can misunderstand or ignore instructions; identity claims can be forged; credentials and integrations can be compromised; dependencies and build pipelines can be tampered with; logs can be incomplete or altered; and excessive permissions can cause harm.
 
 The project does not assume that every AI is hostile, that a global AI outbreak is occurring, or that publishing a protocol makes a system discoverable or enforceable by external agents.
 
@@ -144,17 +139,17 @@ Run the test suite locally:
 ~~~bash
 python -m pip install -e .
 python -m unittest discover -s tests -v
+node tests/interop_clients/verify_ed25519.mjs
+go run tests/interop_clients/verify_ed25519.go
 ~~~
 
-GitHub Actions is configured to test Python 3.10–3.13, dependency consistency, dependency vulnerability status, package build, installation, and artifact checksums. A configured workflow is not evidence that a particular run passed; inspect the pull request checks before merging.
+GitHub Actions tests Python 3.10–3.13, runs an independent Node.js protocol check, audits dependencies, builds the package, and verifies release artifacts. Inspect the actual pull-request checks before merging.
 
 ## License and contributions
 
 No license has yet been selected for this repository. Until the owner selects and publishes one, do not assume that the public may reuse, modify, redistribute, or sell repository contents under a particular open-source or Creative Commons license. See [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md).
 
 Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
-
-No contributor or agent may claim authority over another project by contributing here.
 
 ## Project signature
 

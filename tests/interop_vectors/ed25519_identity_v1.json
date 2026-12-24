@@ -1,0 +1,10 @@
+{
+  "protocol_version": "1.0",
+  "description": "Public deterministic conformance vector. The corresponding private seed is not included.",
+  "agent_id": "interop-fixture-agent",
+  "issued_at": "2029-12-31T00:00:00Z",
+  "expires_at": "2030-01-01T00:00:00Z",
+  "public_key_b64": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+  "signed_payload_utf8": "{\"agent_id\":\"interop-fixture-agent\",\"expires_at\":\"2030-01-01T00:00:00Z\",\"issued_at\":\"2029-12-31T00:00:00Z\",\"protocol_version\":\"1.0\",\"public_key_b64\":\"11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\"}",
+  "signature_b64": "AitV6OYTYS3YoPRCywzOX+d/dUbwsHC7fKQBnRGLR4+ls0O570yV5Kd9I/UJnTLmHtZVqGH9WwKQGnWLYYBQDA=="
+}
