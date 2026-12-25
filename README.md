@@ -33,6 +33,7 @@ The project now includes beginner-friendly resources for individuals, households
 - [Personal cybersecurity foundations](docs/PERSONAL_CYBERSECURITY_FOUNDATIONS.md)
 - [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md)
 - [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
+- [Christ Preserves Integrity Layer](docs/CHRIST_PRESERVES_INTEGRITY_LAYER.md)
 - [Safe integration simulation](docs/SAFE_SIMULATION.md)
 - [Integration guide for existing cybersecurity systems](docs/INTEGRATION_GUIDE.md)
 - [Runnable MCP starter quick start](docs/MCP_QUICKSTART.md)
@@ -95,7 +96,7 @@ These systems may inform one another, but they remain separate authorities. Inte
 6. **Review:** require independent checks and human approval for elevated permissions.
 7. **Revoke or restore:** expire access, terminate the sandbox, and preserve an audit record.
 
-Architecture, threat-model, encounter-protocol, validation, perception-filter, simulation, and integration guidance are documented in this repository. Documents are proposals until implemented and tested.
+Architecture, threat-model, encounter-protocol, validation, perception-filter, simulation, integration, and preflight-authorization guidance are documented in this repository. The Christ Preserves Integrity Layer includes a deterministic preflight reference, but is not a deployed enforcement adapter. Documents are proposals until implemented and tested.
 
 ## Symbolic language and integrity markers
 
