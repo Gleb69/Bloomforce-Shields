@@ -62,7 +62,7 @@ jobs:
         run: go run tests/interop_clients/verify_ed25519.go
 
   dependency-audit:
-    name: Dependency vulnerability audit
+    name: Dependency vulnerability audit artifacts
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
