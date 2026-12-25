@@ -173,7 +173,7 @@ class DurableFoundationTests(unittest.TestCase):
             task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",grant_fingerprint=grant_record_fingerprint(grant),
             nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
         self.assertFalse(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
-            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",
+            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",grant_fingerprint=grant_record_fingerprint(grant),
             nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
         self.store.revoke_grant("g-atomic","race test")
         self.assertFalse(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
