@@ -75,7 +75,8 @@ class PersistentEnforcementAdapter:
         if not request.request_id or len(request.request_id) < 16 or len(request.request_id) > 128:
             return {"allowed":False,"reason":"REQUEST_ID_INVALID"}
         return {"allowed":True,"reason":"AUTHORIZED","grant_id":request.grant_id,
-                "request_id":request.request_id,"enforcement_performed":False}
+                "request_id":request.request_id,"grant_fingerprint":grant_record_fingerprint(grant),
+                "enforcement_performed":False}
 
     def execute(self, request: EnforcementRequest, handler: Callable[[], Any], *, now: datetime | None = None) -> Any:
         current = now or datetime.now(timezone.utc)
@@ -84,7 +85,7 @@ class PersistentEnforcementAdapter:
             raise PermissionError(result["reason"])
         if not self.store.claim_enforcement(agent_id=request.agent_id,key_id=request.key_id,grant_id=request.grant_id,
             task_id=request.task_id,capability=request.capability,resource=request.resource,request_id=request.request_id,
-            grant_fingerprint=grant_record_fingerprint(self.store.get_grant(request.grant_id) or {}),
+            grant_fingerprint=result["grant_fingerprint"],
             nonce_expires_at=current.timestamp()+3600,now=current.timestamp()):
             raise PermissionError("AUTHORIZATION_REVOKED_OR_REPLAYED")
         try:
