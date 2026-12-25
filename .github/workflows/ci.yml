@@ -117,3 +117,45 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 90
+
+  collaborator-handoff:
+    name: Post collaborator handoff notes
+    needs: [test, interoperability-node, interoperability-go, dependency-audit, build-and-checksum]
+    if: github.event_name == 'pull_request' && success()
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Add project direction and verification notes to the PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const brief = fs.readFileSync('docs/COLLABORATION_HANDOFF.md', 'utf8');
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.notice('No pull request context; skipping collaborator handoff.');
+              return;
+            }
+            const body = [
+              '## Bloomforce collaborator handoff',
+              '',
+              'Automated note posted because all required verification jobs completed successfully.',
+              '',
+              '**Pull request:** #' + pr.number,
+              '**Verified commit:** ' + context.sha,
+              '',
+              brief,
+              '',
+              '---',
+              'This is an automated project-context note. It is not an independent human review or production security certification.'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              body
+            });
