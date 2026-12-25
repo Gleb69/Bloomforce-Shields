@@ -58,7 +58,7 @@ def _decision(decision: str, reasons: list[str], *, request_id: str,
 
 
 def _valid_grant(grant: Any, *, principal_id: str, resource_id: str,
-                 operation: str, current: datetime) -> bool:
+                 operation: str, policy_version: str, current: datetime) -> bool:
     """Return true only for a structurally valid, exact, active grant."""
     if not isinstance(grant, Mapping):
         return False
@@ -66,7 +66,8 @@ def _valid_grant(grant: Any, *, principal_id: str, resource_id: str,
     if any(not isinstance(grant.get(key), str) or not grant[key].strip()
            for key in required_text):
         return False
-    if grant["principal_id"] != principal_id or grant["resource_id"] != resource_id:
+    if (grant["principal_id"] != principal_id or grant["resource_id"] != resource_id
+            or grant["policy_version"] != policy_version):
         return False
     operations = grant.get("operations")
     if (not isinstance(operations, (list, tuple)) or not operations
@@ -90,7 +91,8 @@ def _valid_grant(grant: Any, *, principal_id: str, resource_id: str,
 
 
 def evaluate_action(*, request_id: str, principal_id: str, resource_id: str,
-                    operation: str, principal_authenticated: bool,
+                    operation: str, policy_version: str,
+                    principal_authenticated: bool,
                     policy_integrity_verified: bool,
                     grants: Iterable[dict[str, Any]], risk_flags: Iterable[str] = (),
                     resource_is_decoy: bool = False,
@@ -105,9 +107,9 @@ def evaluate_action(*, request_id: str, principal_id: str, resource_id: str,
     Resource canonicalization, replay protection, revocation freshness, and
     actual enforcement remain responsibilities of the external adapter.
     """
-    fields = (request_id, principal_id, resource_id, operation)
+    fields = (request_id, principal_id, resource_id, operation, policy_version)
     if any(not isinstance(value, str) or not value.strip() for value in fields):
-        raise ValueError("request_id, principal_id, resource_id, and operation are required")
+        raise ValueError("request_id, principal_id, resource_id, operation, and policy_version are required")
     for name, value in (
         ("principal_authenticated", principal_authenticated),
         ("policy_integrity_verified", policy_integrity_verified),
@@ -159,7 +161,7 @@ def evaluate_action(*, request_id: str, principal_id: str, resource_id: str,
         raise ValueError("grants must be an iterable of grant records")
     matched = next((grant for grant in grants if _valid_grant(
         grant, principal_id=principal_id, resource_id=resource_id,
-        operation=operation, current=current
+        operation=operation, policy_version=policy_version, current=current
     )), None)
 
     if matched is None:
