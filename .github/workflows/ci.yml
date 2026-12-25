@@ -143,6 +143,8 @@ jobs:
             const body = [
               '## Bloomforce collaborator handoff',
               '',
+              '@Jthora',
+              '',
               'Automated note posted because all required verification jobs completed successfully.',
               '',
               '**Pull request:** #' + pr.number,
