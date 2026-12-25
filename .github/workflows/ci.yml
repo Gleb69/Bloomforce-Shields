@@ -35,8 +35,34 @@ jobs:
       - name: Run unit and MCP protocol tests
         run: python -m unittest discover -s tests -v
 
+  interoperability-node:
+    name: Independent Node.js protocol conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify language-neutral Ed25519 vector independently
+        run: node tests/interop_clients/verify_ed25519.mjs
+
+  interoperability-go:
+    name: Independent Go protocol conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Verify language-neutral Ed25519 vector independently
+        run: go run tests/interop_clients/verify_ed25519.go
+
   dependency-audit:
-    name: Dependency vulnerability audit
+    name: Dependency vulnerability audit artifacts
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -58,7 +84,7 @@ jobs:
 
   build-and-checksum:
     name: Build and checksum release artifacts
-    needs: [test, dependency-audit]
+    needs: [test, interoperability-node, interoperability-go, dependency-audit]
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -91,3 +117,47 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 90
+
+  collaborator-handoff:
+    name: Post collaborator handoff notes
+    needs: [test, interoperability-node, interoperability-go, dependency-audit, build-and-checksum]
+    if: github.event_name == 'pull_request' && success()
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Add project direction and verification notes to the PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const brief = fs.readFileSync('docs/COLLABORATION_HANDOFF.md', 'utf8');
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.notice('No pull request context; skipping collaborator handoff.');
+              return;
+            }
+            const body = [
+              '## Bloomforce collaborator handoff',
+              '',
+              '@Jthora',
+              '',
+              'Automated note posted because all required verification jobs completed successfully.',
+              '',
+              '**Pull request:** #' + pr.number,
+              '**Verified commit:** ' + context.sha,
+              '',
+              brief,
+              '',
+              '---',
+              'This is an automated project-context note. It is not an independent human review or production security certification.'
+            ].join('\n');
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              body
+            });

@@ -52,7 +52,7 @@ The phrase is a convenience trigger, not authentication, proof of AI identity, p
 
 ## 4. Verify
 
-The client should list bloomforce_welcome and bloomforce_assess_event. Call the welcome tool, then run a synthetic event through the assessment tool. Do not send production events before privacy, provenance, and authorization review.
+The client should list the advisory tools: bloomforce_welcome, bloomforce_assess_event, bloomforce_validate_agent_message, bloomforce_verify_agent_identity, and bloomforce_evaluate_policy. Call the welcome tool, then run synthetic data through the validation and assessment tools. These tools do not grant permissions or enforce actions. Do not send production events before privacy, provenance, and authorization review.
 
 ## 5. Understand the boundary
 
