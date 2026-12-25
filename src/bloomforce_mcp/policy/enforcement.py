@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from typing import Callable, Any
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from ..storage.sqlite import SQLiteStore, grant_record_fingerprint
+from ..guard import evaluate_action
 
 _GRANT_FIELDS = ("grant_id","agent_id","task_id","capability","resource","issued_at","expires_at","policy_version","issuer_key_id")
 def canonical_grant_payload(grant: dict[str, Any]) -> bytes:
@@ -77,6 +78,60 @@ class PersistentEnforcementAdapter:
         return {"allowed":True,"reason":"AUTHORIZED","grant_id":request.grant_id,
                 "request_id":request.request_id,"grant_fingerprint":grant_record_fingerprint(grant),
                 "enforcement_performed":False}
+
+    def execute_guarded(self, request: EnforcementRequest, handler: Callable[[], Any], *,
+                        operation: str, policy_integrity_verified: bool,
+                        risk_flags: tuple[str, ...] | list[str] = (),
+                        resource_is_decoy: bool = False,
+                        human_approval_verified: bool = False,
+                        now: datetime | None = None) -> Any:
+        """Run PR #10 preflight and the signed persistent permission gate before a handler.
+
+        The host must derive policy_integrity_verified, risk_flags, resource_is_decoy,
+        and human_approval_verified from independent trusted controls. Caller-supplied
+        model text must never populate these values.
+        """
+        current = now or datetime.now(timezone.utc)
+        authenticated = self.authorize(request, now=current)
+        if not authenticated["allowed"]:
+            raise PermissionError(authenticated["reason"])
+        grant = self.store.get_grant(request.grant_id)
+        if not grant or grant_record_fingerprint(grant) != authenticated["grant_fingerprint"]:
+            raise PermissionError("GRANT_CHANGED_AFTER_VERIFICATION")
+        capability_operations = {
+            "READ_PUBLIC_INFORMATION": "READ",
+            "WRITE_PUBLIC_INFORMATION": "WRITE",
+        }
+        expected_operation = capability_operations.get(request.capability)
+        if expected_operation is None or operation.strip().upper() != expected_operation:
+            raise PermissionError("CAPABILITY_OPERATION_MAPPING_DENIED")
+        preflight_grant = {
+            "grant_id": grant["grant_id"],
+            "policy_version": grant["policy_version"],
+            "principal_id": grant["agent_id"],
+            "resource_id": grant["resource"],
+            "operations": [expected_operation],
+            "expires_at": grant["expires_at"],
+            "revoked": bool(grant["revoked_at"]),
+        }
+        decision = evaluate_action(
+            request_id=request.request_id,
+            principal_id=request.agent_id,
+            resource_id=request.resource,
+            operation=expected_operation,
+            policy_version=grant["policy_version"],
+            principal_authenticated=True,
+            policy_integrity_verified=policy_integrity_verified,
+            grants=[preflight_grant],
+            risk_flags=risk_flags,
+            resource_is_decoy=resource_is_decoy,
+            human_approval_verified=human_approval_verified,
+            now=current,
+        )
+        if decision["decision"] != "ALLOW_SCOPED_PREFLIGHT":
+            reasons = ",".join(decision["reason_codes"])
+            raise PermissionError("PREFLIGHT_" + decision["decision"] + ":" + reasons)
+        return self.execute(request, handler, now=current)
 
     def execute(self, request: EnforcementRequest, handler: Callable[[], Any], *, now: datetime | None = None) -> Any:
         current = now or datetime.now(timezone.utc)
