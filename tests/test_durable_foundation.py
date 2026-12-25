@@ -139,6 +139,35 @@ class DurableFoundationTests(unittest.TestCase):
             "SELECT 1 FROM consumed_nonces WHERE nonce=?", ("enforce:"+request.request_id,)
         ).fetchone())
 
+    def test_guarded_enforcement_never_calls_handler_for_denied_preflight(self):
+        now = datetime.now(timezone.utc)
+        issued, expires = now.isoformat(), (now + timedelta(minutes=5)).isoformat()
+        self.store.enroll_key(agent_id="agent-1", key_id="key-1", public_key_b64=self.agent_b64,
+                              enrolled_at=issued, expires_at=expires, enrollment_authority="test-root")
+        issuer = Ed25519PrivateKey.generate()
+        issuer_public = issuer.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+        grant = sign_capability_grant({"grant_id":"g-guarded","agent_id":"agent-1","task_id":"task-1",
+            "capability":"READ_PUBLIC_INFORMATION","resource":"public:docs","issued_at":issued,
+            "expires_at":expires,"policy_version":"1.0","issuer_key_id":"issuer-1"}, issuer)
+        self.store.save_grant(grant)
+        adapter = PersistentEnforcementAdapter(self.store, grant_signature_verifier({"issuer-1":issuer_public}))
+        request = EnforcementRequest("agent-1","key-1","g-guarded","task-1",
+            "READ_PUBLIC_INFORMATION","public:docs","request-guarded-000001")
+        for kwargs in (
+            {"policy_integrity_verified":False},
+            {"policy_integrity_verified":True,"risk_flags":["POLICY_OVERRIDE_ATTEMPT"]},
+        ):
+            called = []
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(PermissionError):
+                    adapter.execute_guarded(request, lambda: called.append(True), operation="READ",
+                                            **kwargs)
+                self.assertEqual(called, [])
+        result = adapter.execute_guarded(
+            request, lambda: "protected-result", operation="READ",
+            policy_integrity_verified=True, now=now)
+        self.assertEqual(result, "protected-result")
+
     def test_audit_append_fails_closed_after_chain_tampering(self):
         self.store.append_audit("CREATED","enc-1",{"state":"OBSERVED"})
         self.store._db.execute("DROP TRIGGER audit_no_update")
