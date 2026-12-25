@@ -68,4 +68,4 @@ This note is a starting point for collaboration, not an approval, certification,
 
 ## Collaborator
 
-The project owner identifies Jon Othora as the active human collaborator. Before enabling automatic GitHub @mentions, review requests, or CODEOWNERS assignment, confirm Jon's exact GitHub username. Do not guess a username or grant permissions to an unverified account.
+The project owner confirms the collaborator's name is Jordan and the GitHub username is @Jthora (https://github.com/Jthora). Use this exact account for relevant review requests, CODEOWNERS entries, and handoff mentions. Do not refer to this collaborator as Jon or John.
