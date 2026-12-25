@@ -15,7 +15,7 @@ GRANT = {
 class EvaluateActionTests(unittest.TestCase):
     def evaluate(self, **overrides):
         values = {
-            "request_id": "req-001", "principal_id": "agent:test",
+            "request_id": "req-001", "principal_id": "agent:test", "policy_version": "test-v1",
             "resource_id": "sandbox:project-a", "operation": "READ",
             "principal_authenticated": True, "policy_integrity_verified": True,
             "grants": [GRANT], "now": NOW,
@@ -33,6 +33,9 @@ class EvaluateActionTests(unittest.TestCase):
         self.assertEqual(self.evaluate(grants=[])["decision"], "DENY")
         self.assertEqual(self.evaluate(resource_id="prod:secrets")["decision"], "DENY")
         self.assertEqual(self.evaluate(principal_id="agent:other")["decision"], "DENY")
+
+    def test_policy_version_must_match_verified_snapshot(self):
+        self.assertEqual(self.evaluate(policy_version="stale-v0")["decision"], "DENY")
 
     def test_expired_or_revoked_grant_is_denied(self):
         expired = dict(GRANT, expires_at="2026-12-24T17:59:59Z")
