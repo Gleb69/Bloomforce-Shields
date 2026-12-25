@@ -82,11 +82,10 @@ class PersistentEnforcementAdapter:
         result = self.authorize(request,now=current)
         if not result["allowed"]:
             raise PermissionError(result["reason"])
-        if not self.store.claim_nonce(request.agent_id,"enforce:"+request.request_id,current.timestamp()+3600,now=current.timestamp()):
-            raise PermissionError("REQUEST_REPLAY_DETECTED")
-        self.store.append_audit("CAPABILITY_AUTHORIZED",request.grant_id,
-            {"agent_id":request.agent_id,"task_id":request.task_id,"capability":request.capability,
-             "resource":request.resource,"request_id":request.request_id})
+        if not self.store.claim_enforcement(agent_id=request.agent_id,key_id=request.key_id,grant_id=request.grant_id,
+            task_id=request.task_id,capability=request.capability,resource=request.resource,request_id=request.request_id,
+            nonce_expires_at=current.timestamp()+3600,now=current.timestamp()):
+            raise PermissionError("AUTHORIZATION_REVOKED_OR_REPLAYED")
         try:
             result = handler()
         except Exception as exc:

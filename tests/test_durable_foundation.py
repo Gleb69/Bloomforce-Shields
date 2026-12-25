@@ -92,6 +92,47 @@ class DurableFoundationTests(unittest.TestCase):
         self.assertFalse(adapter.authorize(EnforcementRequest("agent-1","key-1","g-1","task-1",
             "READ_PUBLIC_INFORMATION","public:docs","request-000000000003"))["allowed"])
 
+    def test_audit_append_fails_closed_after_chain_tampering(self):
+        self.store.append_audit("CREATED","enc-1",{"state":"OBSERVED"})
+        self.store._db.execute("DROP TRIGGER audit_no_update")
+        self.store._db.execute("UPDATE audit_events SET details_json='{}' WHERE sequence=1")
+        self.assertFalse(self.store.verify_audit())
+        with self.assertRaisesRegex(RuntimeError,"AUDIT_CHAIN_INVALID"):
+            self.store.append_audit("SECOND","enc-1",{})
+
+    def test_legacy_encounter_save_is_create_only_and_audited(self):
+        now=datetime.now(timezone.utc)
+        item={"encounter_id":"legacy-1","agent_id":"agent-1","state":"OBSERVED",
+              "created_at":now.isoformat(),"expires_at":(now+timedelta(hours=1)).isoformat(),
+              "revision":1,"evidence_refs":[]}
+        self.store.save_encounter(item)
+        self.assertEqual(len(self.store.audit_snapshot()),1)
+        with self.assertRaises(Exception):
+            self.store.save_encounter({**item,"state":"REVOKED","revision":2})
+        self.assertEqual(self.store.load_encounter("legacy-1")["state"],"OBSERVED")
+
+    def test_atomic_enforcement_claim_observes_revocation_and_replay(self):
+        now=datetime.now(timezone.utc)
+        issued,expires=now.isoformat(),(now+timedelta(minutes=5)).isoformat()
+        self.store.enroll_key(agent_id="agent-1",key_id="key-1",public_key_b64=self.agent_b64,
+                              enrolled_at=issued,expires_at=expires,enrollment_authority="test-root")
+        issuer=Ed25519PrivateKey.generate()
+        issuer_public=issuer.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)
+        grant=sign_capability_grant({"grant_id":"g-atomic","agent_id":"agent-1","task_id":"task-1",
+            "capability":"READ_PUBLIC_INFORMATION","resource":"public:docs","issued_at":issued,
+            "expires_at":expires,"policy_version":"1.0","issuer_key_id":"issuer-1"},issuer)
+        self.store.save_grant(grant)
+        self.assertTrue(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
+            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",
+            nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
+        self.assertFalse(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
+            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",
+            nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
+        self.store.revoke_grant("g-atomic","race test")
+        self.assertFalse(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
+            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0002",
+            nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
+
     def test_encounter_lifecycle_persists_and_uses_revision_compare_and_swap(self):
         registry = PersistentEncounterRegistry(self.store)
         item = registry.create("agent-persisted")

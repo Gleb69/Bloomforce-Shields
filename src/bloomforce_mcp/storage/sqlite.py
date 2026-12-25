@@ -74,17 +74,8 @@ class SQLiteStore:
             self._db.close()
 
     def save_encounter(self, item: dict[str, Any]) -> None:
-        required = ("encounter_id", "agent_id", "state", "created_at", "expires_at", "revision")
-        if any(k not in item for k in required):
-            raise ValueError("encounter fields missing")
-        with self._lock:
-            self._db.execute("""INSERT INTO encounters VALUES(?,?,?,?,?,?,?)
-              ON CONFLICT(encounter_id) DO UPDATE SET agent_id=excluded.agent_id,
-              state=excluded.state, expires_at=excluded.expires_at, revision=excluded.revision,
-              evidence_refs_json=excluded.evidence_refs_json""",
-              (item["encounter_id"], item["agent_id"], item["state"], item["created_at"],
-               item["expires_at"], int(item["revision"]), _canonical(item.get("evidence_refs", [])).decode()))
-            self._secure_files()
+        """Create an encounter through the audited path; never silently overwrite state."""
+        self.create_encounter_record(item, audit_details={"source":"save_encounter"})
 
     def update_encounter_cas(self, item: dict[str, Any], *, expected_revision: int) -> bool:
         """Atomically update an encounter only when its revision still matches."""
@@ -106,6 +97,8 @@ class SQLiteStore:
         return result
 
     def _append_audit_tx(self, event_type: str, subject_ref: str, details: dict[str, Any] | None = None) -> dict[str, Any]:
+        if not self.verify_audit():
+            raise RuntimeError("AUDIT_CHAIN_INVALID; refusing to append")
         row = self._db.execute("SELECT sequence,record_hash FROM audit_events ORDER BY sequence DESC LIMIT 1").fetchone()
         previous = row["record_hash"] if row else _ZERO_HASH
         sequence = (row["sequence"] + 1) if row else 1
@@ -218,6 +211,42 @@ class SQLiteStore:
                 self._db.execute("COMMIT")
                 self._secure_files()
                 return cur.rowcount == 1
+            except Exception:
+                self._db.execute("ROLLBACK")
+                raise
+
+    def claim_enforcement(self, *, agent_id: str, key_id: str, grant_id: str, task_id: str,
+                          capability: str, resource: str, request_id: str,
+                          nonce_expires_at: float, now: float) -> bool:
+        """Atomically re-check active identity/grant, consume request ID, and audit authorization."""
+        from datetime import datetime, timezone
+        current = datetime.fromtimestamp(now,timezone.utc)
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                key = self._db.execute("SELECT * FROM identity_keys WHERE agent_id=? AND key_id=?",
+                                       (agent_id,key_id)).fetchone()
+                grant = self._db.execute("SELECT * FROM capability_grants WHERE grant_id=?",
+                                         (grant_id,)).fetchone()
+                if key is None or key["revoked_at"] or datetime.fromisoformat(key["expires_at"].replace("Z","+00:00")) <= current:
+                    self._db.execute("ROLLBACK"); return False
+                if grant is None or grant["revoked_at"]:
+                    self._db.execute("ROLLBACK"); return False
+                if datetime.fromisoformat(grant["issued_at"].replace("Z","+00:00")) > current or datetime.fromisoformat(grant["expires_at"].replace("Z","+00:00")) <= current:
+                    self._db.execute("ROLLBACK"); return False
+                if (grant["agent_id"],grant["task_id"],grant["capability"],grant["resource"]) != (agent_id,task_id,capability,resource):
+                    self._db.execute("ROLLBACK"); return False
+                self._db.execute("DELETE FROM consumed_nonces WHERE expires_at<=?",(now,))
+                self._db.execute("INSERT INTO consumed_nonces(agent_id,nonce,expires_at) VALUES(?,?,?)",
+                                 (agent_id,"enforce:"+request_id,nonce_expires_at))
+                self._append_audit_tx("CAPABILITY_AUTHORIZED",grant_id,{"agent_id":agent_id,"task_id":task_id,
+                    "capability":capability,"resource":resource,"request_id":request_id})
+                self._db.execute("COMMIT")
+                self._secure_files()
+                return True
+            except sqlite3.IntegrityError:
+                self._db.execute("ROLLBACK")
+                return False
             except Exception:
                 self._db.execute("ROLLBACK")
                 raise
