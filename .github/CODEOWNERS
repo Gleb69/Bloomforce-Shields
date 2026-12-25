@@ -1,0 +1,7 @@
+# Security-sensitive paths require review. Add at least one independent maintainer
+# or security reviewer here before merging owner-authored security changes.
+# The repository ruleset already requires one approval and CODEOWNERS review.
+* @Gleb69
+/.github/ @Gleb69
+/src/bloomforce_mcp/ @Gleb69
+/tests/ @Gleb69
