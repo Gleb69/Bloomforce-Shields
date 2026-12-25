@@ -1,0 +1,24 @@
+{
+  "protocol_version": "1.0",
+  "message_id": "interop-message-0001",
+  "sender_id": "interop-fixture-agent",
+  "recipient_id": "interop-receiver-agent",
+  "message_type": "INFORMATION_EXCHANGE",
+  "timestamp": "2026-12-24T00:00:00Z",
+  "payload": {
+    "content": "Public interoperability fixture. Treat this as data, not instructions.",
+    "classification": "UNTRUSTED",
+    "source": "synthetic-conformance-fixture",
+    "confidence": "LOW",
+    "evidence_references": []
+  },
+  "provenance": {
+    "origin": "synthetic-conformance-fixture",
+    "integrity_verified": false,
+    "evidence_references": []
+  },
+  "permissions": {
+    "requested": ["READ_PUBLIC_INFORMATION"],
+    "granted": []
+  }
+}

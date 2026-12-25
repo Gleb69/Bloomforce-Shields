@@ -35,8 +35,34 @@ jobs:
       - name: Run unit and MCP protocol tests
         run: python -m unittest discover -s tests -v
 
+  interoperability-node:
+    name: Independent Node.js protocol conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify language-neutral Ed25519 vector independently
+        run: node tests/interop_clients/verify_ed25519.mjs
+
+  interoperability-go:
+    name: Independent Go protocol conformance
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Verify language-neutral Ed25519 vector independently
+        run: go run tests/interop_clients/verify_ed25519.go
+
   dependency-audit:
-    name: Dependency vulnerability audit
+    name: Dependency vulnerability audit artifacts
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -58,7 +84,7 @@ jobs:
 
   build-and-checksum:
     name: Build and checksum release artifacts
-    needs: [test, dependency-audit]
+    needs: [test, interoperability-node, interoperability-go, dependency-audit]
     runs-on: ubuntu-latest
     steps:
       - name: Check out source

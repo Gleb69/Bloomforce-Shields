@@ -97,6 +97,26 @@ These systems may inform one another, but they remain separate authorities. Inte
 
 Architecture, threat-model, encounter-protocol, validation, perception-filter, simulation, and integration guidance are documented in this repository. Documents are proposals until implemented and tested.
 
+## Agent interoperability and reference implementation
+
+The repository includes a vendor-neutral protocol and implementation foundation for independent agent communication:
+
+- [Agent interoperability standard](docs/AGENT_INTEROPERABILITY.md)
+- [Identity and provenance](docs/IDENTITY_AND_PROVENANCE.md)
+- [Trust and encounter model](docs/TRUST_AND_ENCOUNTER_MODEL.md)
+- [Capability authorization](docs/CAPABILITY_AUTHORIZATION.md)
+- [Integration contract](docs/EINTEGRATION_SPEC.md)
+- [Threat rules](docs/THREAT_RULES.md)
+- [Durable foundation services and deployment boundaries](docs/FOUNDATION_SERVICES.md)
+- [Version 1.0 message policy](policies/agent_protocol_v1.json)
+- [Versioned threat-indicator rules](policies/threat_rules_v1.json)
+- [Ed25519 interoperability vector](tests/interop_vectors/ed25519_identity_v1.json)
+- [Version 1.0 message-envelope vector](tests/interop_vectors/message_envelope_v1.json)
+
+The Python reference package includes strict message validation, Ed25519 identity proofs, evidence checks, encounter lifecycle, policy evaluation, and capability primitives. The foundation services add SQLite persistence, signed out-of-band key enrollment, persistent revocation, a host-injected permission enforcement adapter, mutual-TLS HTTP transport with signed requests and durable replay protection, and independent Node.js and Go conformance clients.
+
+Identity proof establishes control of a cryptographic key, not real-world identity, trustworthiness, or authorization. SQLite audit chains are tamper-evident, not immutable; file permissions are not encryption. The network adapter requires correctly configured mutual TLS and deployment-level controls. The enforcement adapter is effective only when the host places it in the execution path and supplies a real grant-signature verifier. These are tested reference components, not a claim of production certification.
+
 ## Symbolic language and integrity markers
 
 Owner-defined phrases and number sequences may be used as symbolic reminders of the project's values and as labels in its documentation. They are not authentication factors, encryption keys, access tokens, malware signatures, or proof of integrity. Publicly visible strings must never be treated as secrets.
@@ -105,20 +125,26 @@ The phrase **“Corruption rebuked, love restored”** expresses the project's r
 
 ## Threat model
 
-The project assumes that:
-- prompts and documents can contain hostile instructions;
-- models can misunderstand, hallucinate, or ignore instructions;
-- agent identity claims can be forged;
-- credentials and integrations can be compromised;
-- dependencies and build pipelines can be tampered with;
-- logs can be incomplete or altered;
-- a well-intentioned agent can still cause harm through excessive permissions.
+The project assumes that prompts and documents can contain hostile instructions; models can misunderstand or ignore instructions; identity claims can be forged; credentials and integrations can be compromised; dependencies and build pipelines can be tampered with; logs can be incomplete or altered; and excessive permissions can cause harm.
 
 The project does not assume that every AI is hostile, that a global AI outbreak is occurring, or that publishing a protocol makes a system discoverable or enforceable by external agents.
 
 ## Current status
 
 This repository is a **public defensive research, education, and design project**. A written policy is not an operational security boundary. Enforcement requires actual sandboxing, operating-system controls, network policy, identity management, independent logging, and tested authorization gates.
+
+## Validation
+
+Run the test suite locally:
+
+~~~bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+node tests/interop_clients/verify_ed25519.mjs
+go run tests/interop_clients/verify_ed25519.go
+~~~
+
+GitHub Actions tests Python 3.10–3.13, runs an independent Node.js protocol check, audits dependencies, builds the package, and verifies release artifacts. Inspect the actual pull-request checks before merging.
 
 ## License and contributions
 
@@ -132,11 +158,10 @@ No contributor or agent may claim authority over another project by contributing
 
 **Corruption reviewed, value restored.**
 
-`75812904`
-
+75812904
 
 ## Runnable MCP starter
 
-The repository now includes an initial Python MCP server with two callable tools: a welcome/initialization tool and a deterministic advisory event evaluator. See the [MCP quick-start guide](docs/MCP_QUICKSTART.md) for installation, the activation phrase, and client configuration.
+The repository includes a Python MCP server with a welcome/initialization tool, deterministic advisory event evaluator, message-envelope validator, identity-proof verifier, and policy assessment tool. See the [MCP quick-start guide](docs/MCP_QUICKSTART.md) for installation, activation, and client configuration.
 
 This starter is a local advisory integration only. It does not monitor endpoints or networks, connect to security vendors, quarantine artifacts, or enforce policy. The phrase “Welcome to Bloomforce, [AI name]” maps to a real MCP tool call when configured in an MCP-compatible AI client; it is not an authentication or permission mechanism.
