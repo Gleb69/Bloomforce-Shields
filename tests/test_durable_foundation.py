@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
-from bloomforce_mcp.storage.sqlite import SQLiteStore
+from bloomforce_mcp.storage.sqlite import SQLiteStore, grant_record_fingerprint
 from bloomforce_mcp.identity.registry import IdentityRegistry
 from bloomforce_mcp.transport.signing import sign_request, verify_request
 from bloomforce_mcp.policy.enforcement import (EnforcementRequest, PersistentEnforcementAdapter,
@@ -111,6 +111,34 @@ class DurableFoundationTests(unittest.TestCase):
         self.assertFalse(adapter.authorize(EnforcementRequest("agent-1","key-1","g-1","task-1",
             "READ_PUBLIC_INFORMATION","public:docs","request-000000000003"))["allowed"])
 
+    def test_enforcement_rejects_grant_mutation_between_verify_and_atomic_claim(self):
+        now = datetime.now(timezone.utc)
+        issued, expires = now.isoformat(), (now + timedelta(minutes=5)).isoformat()
+        self.store.enroll_key(agent_id="agent-1", key_id="key-1", public_key_b64=self.agent_b64,
+                              enrolled_at=issued, expires_at=expires, enrollment_authority="test-root")
+        issuer = Ed25519PrivateKey.generate()
+        issuer_public = issuer.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+        grant = sign_capability_grant({"grant_id":"g-toctou","agent_id":"agent-1","task_id":"task-1",
+            "capability":"READ_PUBLIC_INFORMATION","resource":"public:docs","issued_at":issued,
+            "expires_at":expires,"policy_version":"1.0","issuer_key_id":"issuer-1"}, issuer)
+        self.store.save_grant(grant)
+        adapter = PersistentEnforcementAdapter(self.store, grant_signature_verifier({"issuer-1":issuer_public}))
+        request = EnforcementRequest("agent-1","key-1","g-toctou","task-1",
+            "READ_PUBLIC_INFORMATION","public:docs","request-toctou-000001")
+        original_claim = self.store.claim_enforcement
+        def mutate_then_claim(**kwargs):
+            self.store._db.execute("UPDATE capability_grants SET resource=? WHERE grant_id=?",
+                                   ("private:secrets", "g-toctou"))
+            return original_claim(**kwargs)
+        self.store.claim_enforcement = mutate_then_claim
+        called = []
+        with self.assertRaises(PermissionError):
+            adapter.execute(request, lambda: called.append(True))
+        self.assertEqual(called, [])
+        self.assertFalse(self.store._db.execute(
+            "SELECT 1 FROM consumed_nonces WHERE nonce=?", ("enforce:"+request.request_id,)
+        ).fetchone())
+
     def test_audit_append_fails_closed_after_chain_tampering(self):
         self.store.append_audit("CREATED","enc-1",{"state":"OBSERVED"})
         self.store._db.execute("DROP TRIGGER audit_no_update")
@@ -142,14 +170,14 @@ class DurableFoundationTests(unittest.TestCase):
             "expires_at":expires,"policy_version":"1.0","issuer_key_id":"issuer-1"},issuer)
         self.store.save_grant(grant)
         self.assertTrue(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
-            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",
+            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",grant_fingerprint=grant_record_fingerprint(grant),
             nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
         self.assertFalse(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
             task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0001",
             nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
         self.store.revoke_grant("g-atomic","race test")
         self.assertFalse(self.store.claim_enforcement(agent_id="agent-1",key_id="key-1",grant_id="g-atomic",
-            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0002",
+            task_id="task-1",capability="READ_PUBLIC_INFORMATION",resource="public:docs",request_id="atomic-request-0002",grant_fingerprint=grant_record_fingerprint(grant),
             nonce_expires_at=now.timestamp()+3600,now=now.timestamp()))
 
     def test_encounter_lifecycle_persists_and_uses_revision_compare_and_swap(self):
