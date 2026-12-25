@@ -14,6 +14,17 @@ from pathlib import Path
 from typing import Any
 
 _ZERO_HASH = "0" * 64
+_GRANT_SIGNED_FIELDS = ("grant_id", "agent_id", "task_id", "capability", "resource",
+                       "issued_at", "expires_at", "policy_version", "issuer_key_id",
+                       "signature_b64")
+
+def grant_record_fingerprint(grant: dict[str, Any]) -> str:
+    """Fingerprint every signed grant field plus its signature for atomic claim binding."""
+    try:
+        signed_record = {key: grant[key] for key in _GRANT_SIGNED_FIELDS}
+    except (KeyError, TypeError) as exc:
+        raise ValueError("incomplete signed grant record") from exc
+    return hashlib.sha256(_canonical(signed_record)).hexdigest()
 
 def _canonical(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -232,8 +243,8 @@ class SQLiteStore:
 
     def claim_enforcement(self, *, agent_id: str, key_id: str, grant_id: str, task_id: str,
                           capability: str, resource: str, request_id: str,
-                          nonce_expires_at: float, now: float) -> bool:
-        """Atomically re-check active identity/grant, consume request ID, and audit authorization."""
+                          grant_fingerprint: str, nonce_expires_at: float, now: float) -> bool:
+        """Atomically re-check the exact verified grant, consume request ID, and audit authorization."""
         from datetime import datetime, timezone
         current = datetime.fromtimestamp(now,timezone.utc)
         with self._lock:
@@ -246,6 +257,10 @@ class SQLiteStore:
                 if key is None or key["revoked_at"] or datetime.fromisoformat(key["expires_at"].replace("Z","+00:00")) <= current:
                     self._db.execute("ROLLBACK"); return False
                 if grant is None or grant["revoked_at"]:
+                    self._db.execute("ROLLBACK"); return False
+                if not isinstance(grant_fingerprint, str) or not grant_fingerprint:
+                    self._db.execute("ROLLBACK"); return False
+                if grant_record_fingerprint(dict(grant)) != grant_fingerprint:
                     self._db.execute("ROLLBACK"); return False
                 if datetime.fromisoformat(grant["issued_at"].replace("Z","+00:00")) > current or datetime.fromisoformat(grant["expires_at"].replace("Z","+00:00")) <= current:
                     self._db.execute("ROLLBACK"); return False
