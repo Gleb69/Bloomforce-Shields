@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Any
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
-from ..storage.sqlite import SQLiteStore
+from ..storage.sqlite import SQLiteStore, grant_record_fingerprint
 
 _GRANT_FIELDS = ("grant_id","agent_id","task_id","capability","resource","issued_at","expires_at","policy_version","issuer_key_id")
 def canonical_grant_payload(grant: dict[str, Any]) -> bytes:
@@ -84,6 +84,7 @@ class PersistentEnforcementAdapter:
             raise PermissionError(result["reason"])
         if not self.store.claim_enforcement(agent_id=request.agent_id,key_id=request.key_id,grant_id=request.grant_id,
             task_id=request.task_id,capability=request.capability,resource=request.resource,request_id=request.request_id,
+            grant_fingerprint=grant_record_fingerprint(self.store.get_grant(request.grant_id) or {}),
             nonce_expires_at=current.timestamp()+3600,now=current.timestamp()):
             raise PermissionError("AUTHORIZATION_REVOKED_OR_REPLAYED")
         try:
