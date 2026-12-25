@@ -25,8 +25,23 @@ class SQLiteStore:
         if self.path != ":memory:":
             target = Path(self.path)
             target.parent.mkdir(parents=True, exist_ok=True)
-            if target.exists() and target.is_symlink():
-                raise ValueError("database path must not be a symlink")
+            flags = os.O_RDWR | os.O_CREAT
+            if hasattr(os, "O_NOFOLLOW"):
+                flags |= os.O_NOFOLLOW
+            try:
+                fd = os.open(self.path, flags, 0o600)
+            except OSError as exc:
+                raise ValueError("database path must be a regular, non-symlink file") from exc
+            try:
+                import stat
+                if not stat.S_ISREG(os.fstat(fd).st_mode):
+                    raise ValueError("database path must be a regular file")
+                if hasattr(os, "fchmod"):
+                    os.fchmod(fd, 0o600)
+                else:
+                    os.chmod(self.path, 0o600)
+            finally:
+                os.close(fd)
         self._lock = threading.RLock()
         self._db = sqlite3.connect(self.path, timeout=10, check_same_thread=False, isolation_level=None)
         self._db.row_factory = sqlite3.Row

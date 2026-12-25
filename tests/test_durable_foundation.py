@@ -28,6 +28,25 @@ class DurableFoundationTests(unittest.TestCase):
         self.store.close()
         self.tmp.cleanup()
 
+    def test_database_file_is_created_with_private_permissions(self):
+        import os, stat
+        if os.name != "posix":
+            self.skipTest("POSIX file mode semantics required")
+        mode=stat.S_IMODE((Path(self.tmp.name)/"state.sqlite3").stat().st_mode)
+        self.assertEqual(mode,0o600)
+
+    def test_database_symlink_path_is_rejected(self):
+        import os
+        if not hasattr(os,"symlink"):
+            self.skipTest("symlinks unavailable")
+        link=Path(self.tmp.name)/"linked.sqlite3"
+        target=Path(self.tmp.name)/"other.sqlite3"
+        target.write_bytes(b"not a database")
+        link.symlink_to(target)
+        with self.assertRaises(ValueError):
+            SQLiteStore(link)
+        self.assertEqual(target.read_bytes(),b"not a database")
+
     def test_audit_survives_restart(self):
         self.store.append_audit("CREATED","enc-1",{"state":"OBSERVED"})
         self.store.append_audit("REVOKED","enc-1",{"reason":"test"})
