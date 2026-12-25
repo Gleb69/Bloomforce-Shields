@@ -108,6 +108,7 @@ The repository includes a vendor-neutral protocol and implementation foundation 
 - [Integration contract](docs/EINTEGRATION_SPEC.md)
 - [Threat rules](docs/THREAT_RULES.md)
 - [Durable foundation services and deployment boundaries](docs/FOUNDATION_SERVICES.md)
+- [Security foundation installation and guarded integration](docs/SECURITY_FOUNDATION_INSTALL.md)
 - [Version 1.0 message policy](policies/agent_protocol_v1.json)
 - [Versioned threat-indicator rules](policies/threat_rules_v1.json)
 - [Ed25519 interoperability vector](tests/interop_vectors/ed25519_identity_v1.json)
