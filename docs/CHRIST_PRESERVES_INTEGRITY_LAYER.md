@@ -67,15 +67,16 @@ A missing, stale, malformed, unverifiable, or unavailable authorization prerequi
 A grant must bind at minimum:
 - authenticated principal identity;
 - canonical resource identity;
-- enumerated operations;
+- enumerated operations from the adapter's allowlisted action vocabulary;
 - expiry;
-- grant identifier and policy version;
+- non-empty grant identifier and policy version;
+- explicit revocation state checked against fresh trusted policy;
 - any required human approval;
 - whether a decoy/honeypot test resource is explicitly in scope.
 
 A grant for one resource or operation does not imply permission for another. Wildcards and implicit inheritance should be prohibited for sensitive resources. Revocation and expiry must be checked at the enforcement point, not only when a session starts.
 
-The included evaluate_action function is a pure preflight reference. It compares a supplied grant list and structured risk flags. The caller is responsible for authenticating the principal, obtaining the grant list from a trusted integrity-verified policy source, and enforcing the result. The function does not sign grants, persist revocation state, prevent replay, or mediate system calls.
+The included evaluate_action function is a pure preflight reference. It validates strict adapter booleans, a finite operation vocabulary, grant record shape, grant identifier, policy version, exact principal/resource scope, expiry, revocation state, and explicit boolean decoy-test authorization. The caller is responsible for authenticating the principal, cryptographically verifying and freshly loading the policy, obtaining risk flags from trusted telemetry, canonicalizing resource identifiers, and enforcing the result. The function does not itself prove that the booleans are truthful, sign grants, persist revocation state, prevent replay, or mediate system calls.
 
 ## Deceptive and indirect behavior
 
@@ -132,7 +133,7 @@ The synthetic test suite must cover:
 - replayed requests and unavailable audit storage at the adapter layer;
 - proof that no operation executes when the gate returns DENY or REVIEW_REQUIRED.
 
-The current unit tests validate only the pure preflight reference. They do not validate OS isolation, network enforcement, cryptographic policy distribution, replay storage, or real tool mediation.
+The current unit tests validate only the pure preflight reference and malformed-input rejection. They do not validate OS isolation, network enforcement, cryptographic policy distribution, authoritative revocation freshness, replay storage, or real tool mediation. CI success is not evidence that these external enforcement controls exist.
 
 ## Non-negotiable boundaries
 
