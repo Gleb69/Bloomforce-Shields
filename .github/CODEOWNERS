@@ -1,0 +1,6 @@
+# Owner-led maintenance. External review is welcome but is not a named-person dependency.
+# Main-branch rules must retain automated checks while allowing the owner to merge.
+* @Gleb69
+/.github/ @Gleb69
+/src/bloomforce_mcp/ @Gleb69
+/tests/ @Gleb69

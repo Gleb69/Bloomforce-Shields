@@ -1,0 +1,11 @@
+{
+  "protocol_version": "1.0",
+  "message_types": ["INFORMATION_EXCHANGE", "CAPABILITY_REQUEST", "INCIDENT_REPORT", "ACKNOWLEDGEMENT"],
+  "classifications": ["PUBLIC", "UNTRUSTED", "SENSITIVE", "RESTRICTED"],
+  "confidence_labels": ["LOW", "MODERATE", "HIGH", "CONFIRMED"],
+  "capabilities": ["READ_PUBLIC_INFORMATION", "SUBMIT_SANITIZED_EVENT"],
+  "sender_may_assert_grants": false,
+  "unknown_fields": "REJECT",
+  "default_external_classification": "UNTRUSTED",
+  "symbolic_marker_security_weight": 0
+}
