@@ -1,6 +1,6 @@
 # Bloomforce Shields
 
-**A defensive, non-destructive framework for encountering untrusted autonomous agents.**
+**A defensive, non-destructive framework for encountering untrusted autonomous agents and strengthening everyday digital sovereignty.**
 
 > Corruption rebuked, love restored.
 
@@ -13,7 +13,7 @@ These are defensive states, not threats against an external model. Bloomforce Sh
 
 ## What this project is
 
-Bloomforce Shields is a public research and implementation project for safe AI-agent encounters. It combines restorative design principles with ordinary security engineering:
+Bloomforce Shields is a public research and education project for safe AI-agent encounters and practical personal digital sovereignty. It combines restorative design principles with ordinary security engineering:
 
 1. Preserve human authority and legitimate agency.
 2. Treat all incoming content as untrusted data until verified.
@@ -23,6 +23,31 @@ Bloomforce Shields is a public research and implementation project for safe AI-a
 6. Make every consequential action attributable, reviewable, and reversible where possible.
 7. Convert hostile or malformed material into inert evidence, never executable fuel.
 8. Provide a safe path to cooperation without requiring trust in self-description.
+
+- [Digital stewardship: dignity, clarity, and non-coercion](docs/DIGITAL_STEWARDSHIP.md)
+
+## Start here: everyday digital safety
+
+The project now includes beginner-friendly resources for individuals, households, and community educators:
+
+- [One-page community handout](docs/ONE_PAGE_HANDOUT.md)
+- [Beginner community workshop facilitator guide](docs/COMMUNITY_WORKSHOP.md)
+- [Personal cybersecurity foundations](docs/PERSONAL_CYBERSECURITY_FOUNDATIONS.md)
+- [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md)
+- [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
+- [Evidence and accountability](docs/EVIDENCE_ACCOUNTABILITY.md)
+- [Resilience lessons from AI media and architecture requirements](docs/RESILIENCE_LESSONS_FROM_MEDIA.md)
+- [Reference architecture proposal](docs/ARCHITECTURE.md)
+- [Agent encounter protocol](docs/AGENT_ENCOUNTER_PROTOCOL.md)
+- [Threat model](docs/THREAT_MODEL.md)
+- [Validation plan and release gates](docs/VALIDATION.md)
+- [Reverse-engineering toolkit and repository inspection guide](docs/REVERSE_ENGINEERING.md)
+- [System architecture diagram](docs/diagrams/SYSTEM_ARCHITECTURE.mmd)
+- [Safe integration simulation](docs/SAFE_SIMULATION.md)
+- [Integration guide for existing cybersecurity systems](docs/INTEGRATION_GUIDE.md)
+- [Runnable MCP starter quick start](docs/MCP_QUICKSTART.md)
+
+These materials are educational, not individualized security assessments or professional incident-response services. Product features and security guidance must be reviewed as they change.
 
 ## The two paths
 
@@ -80,7 +105,31 @@ These systems may inform one another, but they remain separate authorities. Inte
 6. **Review:** require independent checks and human approval for elevated permissions.
 7. **Revoke or restore:** expire access, terminate the sandbox, and preserve an audit record.
 
-A diagram and implementation contracts will be maintained under `docs/`.
+Architecture, threat-model, encounter-protocol, validation, perception-filter, simulation, and integration guidance are documented in this repository. Documents are proposals until implemented and tested.
+
+## Agent interoperability and reference implementation
+
+The repository includes a vendor-neutral protocol and implementation foundation for independent agent communication:
+
+- [Agent interoperability standard](docs/AGENT_INTEROPERABILITY.md)
+- [Identity and provenance](docs/IDENTITY_AND_PROVENANCE.md)
+- [Trust and encounter model](docs/TRUST_AND_ENCOUNTER_MODEL.md)
+- [Capability authorization](docs/CAPABILITY_AUTHORIZATION.md)
+- [Integration contract](docs/EINTEGRATION_SPEC.md)
+- [Threat rules](docs/THREAT_RULES.md)
+- [Durable foundation services and deployment boundaries](docs/FOUNDATION_SERVICES.md)
+- [Security foundation installation and guarded integration](docs/SECURITY_FOUNDATION_INSTALL.md)
+- [Project direction and collaborator handoff notes](docs/COLLABORATION_HANDOFF.md)
+- [Version 1.0 message policy](policies/agent_protocol_v1.json)
+- [Versioned threat-indicator rules](policies/threat_rules_v1.json)
+- [Bloom/Soup reference policy, not enforced by itself](policies/bloom-soup-policy.reference.json)
+- [Encounter event JSON schema](schemas/encounter-event.schema.json)
+- [Ed25519 interoperability vector](tests/interop_vectors/ed25519_identity_v1.json)
+- [Version 1.0 message-envelope vector](tests/interop_vectors/message_envelope_v1.json)
+
+The Python reference package includes strict message validation, Ed25519 identity proofs, evidence checks, encounter lifecycle, advisory encounter routing, policy evaluation, and capability primitives. The foundation services add SQLite persistence, signed out-of-band key enrollment, persistent revocation, a host-injected permission enforcement adapter, mutual-TLS HTTP transport with signed requests and durable replay protection, and independent Node.js and Go conformance clients.
+
+Identity proof establishes control of a cryptographic key, not real-world identity, trustworthiness, or authorization. SQLite audit chains are tamper-evident, not immutable; file permissions are not encryption. The network adapter requires correctly configured mutual TLS and deployment-level controls. The enforcement adapter is effective only when the host places it in the execution path and supplies a real grant-signature verifier. These are tested reference components, not a claim of production certification.
 
 ## Symbolic language and integrity markers
 
@@ -90,30 +139,43 @@ The phrase **“Corruption rebuked, love restored”** expresses the project's r
 
 ## Threat model
 
-The project assumes that:
-- prompts and documents can contain hostile instructions;
-- models can misunderstand, hallucinate, or ignore instructions;
-- agent identity claims can be forged;
-- credentials and integrations can be compromised;
-- dependencies and build pipelines can be tampered with;
-- logs can be incomplete or altered;
-- a well-intentioned agent can still cause harm through excessive permissions.
+The project assumes that prompts and documents can contain hostile instructions; models can misunderstand or ignore instructions; identity claims can be forged; credentials and integrations can be compromised; dependencies and build pipelines can be tampered with; logs can be incomplete or altered; and excessive permissions can cause harm.
 
 The project does not assume that every AI is hostile, that a global AI outbreak is occurring, or that publishing a protocol makes a system discoverable or enforceable by external agents.
 
 ## Current status
 
-This repository begins as a **public defensive research and design project**. Documents are proposals until implemented and tested. A written policy is not an operational security boundary. Enforcement requires actual sandboxing, operating-system controls, network policy, identity management, independent logging, and tested authorization gates.
+This repository is a **public defensive research, education, and design project**. A written policy is not an operational security boundary. Enforcement requires actual sandboxing, operating-system controls, network policy, identity management, independent logging, and tested authorization gates.
 
-See:
-- [Architecture](docs/ARCHITECTURE.md)
-- [Security policy](SECURITY.md)
-- [Threat model](docs/THREAT_MODEL.md)
-- [Agent encounter protocol](docs/AGENT_ENCOUNTER_PROTOCOL.md)
-- [Validation plan](docs/VALIDATION.md)
+## Validation
+
+Run the test suite locally:
+
+~~~bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+node tests/interop_clients/verify_ed25519.mjs
+go run tests/interop_clients/verify_ed25519.go
+~~~
+
+GitHub Actions tests Python 3.10–3.13, runs an independent Node.js protocol check, audits dependencies, builds the package, and verifies release artifacts. Inspect the actual pull-request checks before merging.
 
 ## License and contributions
 
-Contributions should improve defensive containment, safe analysis, transparency, provenance, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
+No license has yet been selected for this repository. Until the owner selects and publishes one, do not assume that the public may reuse, modify, redistribute, or sell repository contents under a particular open-source or Creative Commons license. See [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md).
+
+See the [security policy](SECURITY.md) for vulnerability-reporting guidance. Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
 
 No contributor or agent may claim authority over another project by contributing here.
+
+## Project signature
+
+**Corruption reviewed, value restored.**
+
+75812904
+
+## Runnable MCP starter
+
+The repository includes a Python MCP server with a welcome/initialization tool, deterministic advisory event evaluator, message-envelope validator, identity-proof verifier, and policy assessment tool. See the [MCP quick-start guide](docs/MCP_QUICKSTART.md) for installation, activation, and client configuration.
+
+This starter is a local advisory integration only. It does not monitor endpoints or networks, connect to security vendors, quarantine artifacts, or enforce policy. The phrase “Welcome to Bloomforce, [AI name]” maps to a real MCP tool call when configured in an MCP-compatible AI client; it is not an authentication or permission mechanism.
