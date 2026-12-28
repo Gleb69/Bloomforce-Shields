@@ -36,7 +36,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   dependency-audit:
-    name: Dependency vulnerability audit
+    name: Dependency vulnerability audit artifacts
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
