@@ -37,6 +37,10 @@ The project now includes beginner-friendly resources for individuals, households
 - [Perception filters and evidence-based classification](docs/PERCEPTION_FILTERS.md)
 - [Evidence and accountability](docs/EVIDENCE_ACCOUNTABILITY.md)
 - [Resilience lessons from AI media and architecture requirements](docs/RESILIENCE_LESSONS_FROM_MEDIA.md)
+- [Reference architecture proposal](docs/ARCHITECTURE.md)
+- [Agent encounter protocol](docs/AGENT_ENCOUNTER_PROTOCOL.md)
+- [Threat model](docs/THREAT_MODEL.md)
+- [Validation plan and release gates](docs/VALIDATION.md)
 - [Reverse-engineering toolkit and repository inspection guide](docs/REVERSE_ENGINEERING.md)
 - [System architecture diagram](docs/diagrams/SYSTEM_ARCHITECTURE.mmd)
 - [Safe integration simulation](docs/SAFE_SIMULATION.md)
@@ -118,10 +122,12 @@ The repository includes a vendor-neutral protocol and implementation foundation 
 - [Project direction and collaborator handoff notes](docs/COLLABORATION_HANDOFF.md)
 - [Version 1.0 message policy](policies/agent_protocol_v1.json)
 - [Versioned threat-indicator rules](policies/threat_rules_v1.json)
+- [Bloom/Soup reference policy, not enforced by itself](policies/bloom-soup-policy.reference.json)
+- [Encounter event JSON schema](schemas/encounter-event.schema.json)
 - [Ed25519 interoperability vector](tests/interop_vectors/ed25519_identity_v1.json)
 - [Version 1.0 message-envelope vector](tests/interop_vectors/message_envelope_v1.json)
 
-The Python reference package includes strict message validation, Ed25519 identity proofs, evidence checks, encounter lifecycle, policy evaluation, and capability primitives. The foundation services add SQLite persistence, signed out-of-band key enrollment, persistent revocation, a host-injected permission enforcement adapter, mutual-TLS HTTP transport with signed requests and durable replay protection, and independent Node.js and Go conformance clients.
+The Python reference package includes strict message validation, Ed25519 identity proofs, evidence checks, encounter lifecycle, advisory encounter routing, policy evaluation, and capability primitives. The foundation services add SQLite persistence, signed out-of-band key enrollment, persistent revocation, a host-injected permission enforcement adapter, mutual-TLS HTTP transport with signed requests and durable replay protection, and independent Node.js and Go conformance clients.
 
 Identity proof establishes control of a cryptographic key, not real-world identity, trustworthiness, or authorization. SQLite audit chains are tamper-evident, not immutable; file permissions are not encryption. The network adapter requires correctly configured mutual TLS and deployment-level controls. The enforcement adapter is effective only when the host places it in the execution path and supplies a real grant-signature verifier. These are tested reference components, not a claim of production certification.
 
@@ -158,7 +164,7 @@ GitHub Actions tests Python 3.10–3.13, runs an independent Node.js protocol ch
 
 No license has yet been selected for this repository. Until the owner selects and publishes one, do not assume that the public may reuse, modify, redistribute, or sell repository contents under a particular open-source or Creative Commons license. See [Public education and commercial offering boundaries](docs/COMMERCIAL_AND_TEACHING_SCOPE.md).
 
-Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
+See the [security policy](SECURITY.md) for vulnerability-reporting guidance. Contributions should improve defensive containment, safe analysis, transparency, provenance, education, and human control. Submissions that introduce retaliation, unauthorized access, destructive payloads, covert persistence, credential collection, or uncontrolled agent autonomy are out of scope.
 
 No contributor or agent may claim authority over another project by contributing here.
 
