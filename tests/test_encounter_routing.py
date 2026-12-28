@@ -18,7 +18,7 @@ SAFE_BASE = {
 
 class EvaluateEncounterTests(unittest.TestCase):
     def test_unknown_agent_routes_to_soup(self):
-        result = evaluate_encounter({})
+        result = evaluate_encounter({"monitoring_available": True, "containment_available": True})
         self.assertEqual(result["decision"], "SOUP_QUARANTINE")
         self.assertEqual(result["capabilities_granted"], [])
 
