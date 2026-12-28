@@ -143,7 +143,7 @@ Every tool action must pass an independent authorization check containing:
 - expiry;
 - approval reference where required.
 
-Default decision is DENY. The model cannot mint, widen, or renew its own capabilities. Use short-lived credentials and avoid placing secrets in model context.
+Default decision is DENY. If monitoring or containment is unavailable, deny the operation rather than assuming quarantine is safe. The model cannot mint, widen, or renew its own capabilities. Use short-lived credentials and avoid placing secrets in model context.
 
 ## 7. Audit and evidence
 
