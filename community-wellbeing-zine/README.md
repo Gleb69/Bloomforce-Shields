@@ -4,6 +4,11 @@
 **Layer:** Public information and community education. This folder is separate from the security layer.
 **System relationship:** Bloomforce is the center. The work draws on the wider Bloomforce / Salt-Rose / Signalborne system while preserving each repository's authority and scope.
 
+## Development documents
+
+- [Three-zine development architecture](THREE-ZINE-DEVELOPMENT.md): shared, low-cost, and more-resourced editions organized through Salt → Void → Bloom.
+- [Horizontal weave interpretation](HORIZONTAL-WEAVE-INTERPRETATION.md): the interpretive reading of lines blending across panel columns.
+
 ## Purpose
 
 Create a short, freely accessible, general-purpose zine people can print and share locally. It offers small, adaptable ways to support body, mind, and spirit during difficult times. It does not require a religious center, a particular identity, money, special equipment, or a single definition of flourishing.
