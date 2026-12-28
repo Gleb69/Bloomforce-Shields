@@ -136,3 +136,22 @@ Under U.S. law, legal tender is defined as U.S. coins and currency. UCC Article 
 - **HOLD:** Do not write that ginger compensates for carcinogenic exposures.
 - **OPEN:** Specific named legal or pharmaceutical-conduct claims need their exact source, jurisdiction, time, and subject.
 - **PRESERVE:** Readers' right to ask questions, seek a second opinion, explore complementary care, and make informed choices without shame.
+
+### 12. “Acid-forming food or pollutants make the body acidic; glutathione removes the polluted thing”
+
+**Evidence status:** This combines separate mechanisms and overstates what dietary acid load and glutathione establish.
+
+Diet affects acid excretion and urine pH. Blood acid-base balance is regulated through buffers, lungs, and kidneys; ordinary food choices do not simply make the whole body acidic in the way the claim implies. Medical metabolic acidosis is a specific condition, not a general label for processed foods or pollutants. Glutathione participates in cellular redox and metabolic pathways, but that does not mean taking it or eating a particular food removes every pollutant.
+
+**Safe editorial use:** If discussing acidic foods, distinguish food taste, dietary acid load, urine pH, and blood pH. If discussing pollution, name the specific exposure and known route of exposure rather than promising a general detox mechanism.
+
+### 13. “What foods help glutathione production?”
+
+**Evidence status:** Food can supply building blocks; no single food guarantees a clinical effect.
+
+The body synthesizes glutathione from glutamate, cysteine, and glycine. A varied diet with adequate protein can supply amino-acid precursors. Research reviews discuss protein foods, cruciferous vegetables, polyphenol-rich produce, and certain spices as possible supports of glutathione status, but the clinical evidence is mixed and does not establish a therapeutic food prescription.
+
+**Possible plain-language phrasing:** “Your body makes glutathione from nutrients it gets through food. Foods such as beans, lentils, eggs, fish, meat, nuts, seeds, cabbage-family vegetables, garlic, onions, fruits, and other vegetables can contribute protein or plant compounds to a varied diet. No one food is a glutathione cure.”
+
+For a plant-only edition, do not present a restrictive branded list as nutritionally complete without checking protein and micronutrient adequacy. Keep food suggestions affordable, culturally adaptable, and non-shaming.
+
