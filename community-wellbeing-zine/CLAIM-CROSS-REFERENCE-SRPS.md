@@ -155,3 +155,8 @@ The body synthesizes glutathione from glutamate, cysteine, and glycine. A varied
 
 For a plant-only edition, do not present a restrictive branded list as nutritionally complete without checking protein and micronutrient adequacy. Keep food suggestions affordable, culturally adaptable, and non-shaming.
 
+
+### Additional source links for claims 12–13
+
+- [Dietary acid load in health and disease: review of physiology and research](https://pmc.ncbi.nlm.nih.gov/articles/PMC11006742/)
+- [Dietary (phyto)nutrients for glutathione support: review](https://pmc.ncbi.nlm.nih.gov/articles/PMC6770193/)
