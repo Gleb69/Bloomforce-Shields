@@ -24,6 +24,8 @@ Bloomforce Shields is a public research and education project for safe AI-agent 
 7. Convert hostile or malformed material into inert evidence, never executable fuel.
 8. Provide a safe path to cooperation without requiring trust in self-description.
 
+- [Digital stewardship: dignity, clarity, and non-coercion](docs/DIGITAL_STEWARDSHIP.md)
+
 ## Start here: everyday digital safety
 
 The project now includes beginner-friendly resources for individuals, households, and community educators:
