@@ -118,8 +118,8 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-  collaborator-handoff:
-    name: Post collaborator handoff notes
+  project-handoff:
+    name: Post project handoff notes
     needs: [test, interoperability-node, interoperability-go, dependency-audit, build-and-checksum]
     if: github.event_name == 'pull_request' && success()
     runs-on: ubuntu-latest
@@ -137,13 +137,11 @@ jobs:
             const brief = fs.readFileSync('docs/COLLABORATION_HANDOFF.md', 'utf8');
             const pr = context.payload.pull_request;
             if (!pr) {
-              core.notice('No pull request context; skipping collaborator handoff.');
+              core.notice('No pull request context; skipping project handoff.');
               return;
             }
             const body = [
-              '## Bloomforce collaborator handoff',
-              '',
-              '@Jthora',
+              '## Bloomforce project handoff',
               '',
               'Automated note posted because all required verification jobs completed successfully.',
               '',
