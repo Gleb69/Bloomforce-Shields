@@ -8,6 +8,7 @@
 
 - [Three-zine development architecture](THREE-ZINE-DEVELOPMENT.md): shared, low-cost, and more-resourced editions organized through Salt → Void → Bloom.
 - [Living Ecology integration](LIVING-ECOLOGY-INTEGRATION.md): the ten pillars as a dynamic loop with Bell as feedback.
+- [Holistic perspectives and care choice](HOLISTIC-PERSPECTIVES-AND-CARE-CHOICE.md): attributed holistic sources, agency, and careful exploration of other paths.
 - [Horizontal weave interpretation](HORIZONTAL-WEAVE-INTERPRETATION.md): the interpretive reading of lines blending across panel columns.
 
 ## Purpose
@@ -71,7 +72,7 @@ The intended audience is everyone; the intended use is local printing and sharin
 ## Sources to consult
 
 - [Bloomforce Shields README](https://github.com/Gleb69/Bloomforce-Shields)
-- [Salt-Rose Protocol Stack README](https://github.com/Gleb69/Salt-Rose-Protocol-Stack)
+- [Salt-Rose Protocol Stack](https://github.com/Gleb69/Salt-Rose-Protocol-Stack)
 - [Signalborne README](https://github.com/Gleb69/Signalborne)
 - [NCCIH: Tai Chi](https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know)
 - [NCCIH: Ayurvedic Medicine in Depth](https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth)
