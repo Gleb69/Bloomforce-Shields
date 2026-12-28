@@ -7,6 +7,7 @@
 ## Development documents
 
 - [Three-zine development architecture](THREE-ZINE-DEVELOPMENT.md): shared, low-cost, and more-resourced editions organized through Salt → Void → Bloom.
+- [Living Ecology integration](LIVING-ECOLOGY-INTEGRATION.md): the ten pillars as a dynamic loop with Bell as feedback.
 - [Horizontal weave interpretation](HORIZONTAL-WEAVE-INTERPRETATION.md): the interpretive reading of lines blending across panel columns.
 
 ## Purpose
