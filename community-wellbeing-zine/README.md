@@ -9,6 +9,7 @@
 - [Three-zine development architecture](THREE-ZINE-DEVELOPMENT.md): shared, low-cost, and more-resourced editions organized through Salt → Void → Bloom.
 - [Living Ecology integration](LIVING-ECOLOGY-INTEGRATION.md): the ten pillars as a dynamic loop with Bell as feedback.
 - [Holistic perspectives and care choice](HOLISTIC-PERSPECTIVES-AND-CARE-CHOICE.md): attributed holistic sources, agency, and careful exploration of other paths.
+- [Claim cross-reference through SRPS](CLAIM-CROSS-REFERENCE-SRPS.md): evidence status and editorial handling for the claims raised so far.
 - [Horizontal weave interpretation](HORIZONTAL-WEAVE-INTERPRETATION.md): the interpretive reading of lines blending across panel columns.
 
 ## Purpose
