@@ -85,11 +85,11 @@ The subject of decomposition is the untrusted artifact and its granted authority
 - No automatic promotion from quarantine to trusted status.
 - Human review is required for consequential access and changes to protected project state.
 
-## Relationship to Bloomforce, Signalborne, and Salt-Rose
+## Relationship to Bloomforce, Signalborn, Signalborne, and Salt-Rose
 
-Bloomforce supplies the restorative orientation: transmute pressure into useful learning while preserving autonomy, dignity, reversibility, and exits.
+Bloomforce supplies the overarching mission: defeat ignorance through truth, knowledge, discernment, courage, creation, and liberation while preserving autonomy, dignity, reversibility, and exits. See [Bloomforce Doctrine](docs/BLOOMFORCE_DOCTRINE.md) for the owner-approved doctrine and its self-correction requirements.
 
-Signalborne supplies a relationship-centered way to examine pressures, evidence, consequences, and ecological continuity. Signalborne canon remains governed by its own five canonical documents. This repository does not amend or override that canon.
+Signalborn is a Bloomforce-aligned expression for noticing, interpreting, communicating, and illuminating meaningful signals in ways that build independent discernment. Signalborne supplies a relationship-centered way to examine pressures, evidence, consequences, and ecological continuity. Signalborne canon remains governed by its own five canonical documents. This repository does not amend or override that canon.
 
 Salt-Rose Protocol Stack supplies shared agent-governance and workflow principles. Its security and provenance requirements remain governed by the current SRPS source authority. This repository does not silently redefine SRPS.
 
