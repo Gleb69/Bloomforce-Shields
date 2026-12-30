@@ -25,6 +25,8 @@ The goal is not to predict a single machine uprising. The goal is to make harmfu
 
 These works differ in genre and plausibility. Their shared value is the repeated examination of power, dependency, secrecy, concentrated authority, and the gap between stated purpose and actual consequences.
 
+The project's K-pop Demon Hunters reference is used as a creative metaphor: demons represent ignorance, deception, manipulation, and corrupting conditions; hunters represent discernment, courage, solidarity, and creativity. This metaphor is not a factual threat model and must never be mapped onto real groups of people. Its useful lesson is that culture and shared stories can make learning memorable, while evidence and proportionate safeguards remain the basis for decisions.
+
 ## Architecture requirements
 
 The following are requirements for future implementation and validation. A written requirement is not an implemented control.
