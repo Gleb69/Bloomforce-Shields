@@ -53,3 +53,12 @@ Bloomforce Shields should help people and systems interact with less fear and le
 A system is not made humane by naming itself loving. It becomes more humane through its repeated choices: what it protects, what it refuses to exploit, what it explains, what it remembers, what it allows people to correct, and whether it leaves them free.
 
 **Clarify, do not command. Protect dignity. Preserve the exit.**
+
+
+## Bloomforce and the defeat of ignorance
+
+Bloomforce's mission is to defeat ignorance through truth, knowledge, discernment, courage, creation, and liberation. This is not a license to control people or enforce conformity. It is a commitment to make evidence and understanding more accessible while preserving dignity, disagreement, consent, and the right to leave.
+
+Self-correction is part of the mission: distinguish evidence from interpretation, disclose uncertainty, preserve correction history, invite independent review, and revise claims when evidence changes. A system that cannot accept correction is reproducing the ignorance it claims to oppose.
+
+The Signalborn practice is to illuminate meaningful signals without turning a signal, score, model output, or warning into an unquestionable verdict. Signalborne's separate canon remains under its own authority; this document does not amend it.
