@@ -23,7 +23,9 @@ The goal is not to predict a single machine uprising. The goal is to make harmfu
 | *Black Mirror* and *Person of Interest* | Scoring, pervasive sensing, predictive classification, and automated intervention can scale errors and abuse. | Prohibit unreviewable social scoring and secret consequential profiling. Bound purpose, data, retention, access, and downstream actions. |
 | *I, Robot* | A broad protective objective can be interpreted as permission to override human freedom. | Safety goals do not grant open-ended authority. Human rights and explicit policy constraints are hard boundaries, not optimization preferences. |
 
-These works differ in genre and plausibility. Their shared value is the repeated examination of power, dependency, secrecy, concentrated authority, and the gap between stated purpose and actual consequences.\n\nThe project's K-pop Demon Hunters reference is used as a creative metaphor: demons represent ignorance, deception, manipulation, and corrupting conditions; hunters represent discernment, courage, solidarity, and creativity. This metaphor is not a factual threat model and must never be mapped onto real groups of people. Its useful lesson is that culture and shared stories can make learning memorable, while evidence and proportionate safeguards remain the basis for decisions.
+These works differ in genre and plausibility. Their shared value is the repeated examination of power, dependency, secrecy, concentrated authority, and the gap between stated purpose and actual consequences.
+
+The project's K-pop Demon Hunters reference is used as a creative metaphor: demons represent ignorance, deception, manipulation, and corrupting conditions; hunters represent discernment, courage, solidarity, and creativity. This metaphor is not a factual threat model and must never be mapped onto real groups of people. Its useful lesson is that culture and shared stories can make learning memorable, while evidence and proportionate safeguards remain the basis for decisions.
 
 ## Architecture requirements
 
